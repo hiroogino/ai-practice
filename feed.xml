@@ -5,5 +5,12 @@
     <link>https://hiroogino.github.io/ai-practice/</link>
     <description>マーケティング、プロダクト開発、業務設計。生成AIを実務に活かすための週刊リサーチメディア。</description>
     <language>ja</language>
+    <item>
+      <title>AI Practice. 2026-12-27</title>
+      <link>https://hiroogino.github.io/ai-practice/2026-12-27/</link>
+      <guid isPermaLink="true">https://hiroogino.github.io/ai-practice/2026-12-27/</guid>
+      <pubDate>Sat, 26 Dec 2026 15:00:00 +0000</pubDate>
+      <description>第1号では、AI検索での見え方、分析時の前提共有、既存記事の棚卸し、大規模サイト立ち上げの運用を扱います。SUBARU広報部は言及率・引用率・回答の整合度の3段階で計測し、画像の価格表をHTMLテキストへ移し、2023年方針の誤引用に対して最新版のタイトル、新旧の関係、更新日を明示しました。グラッドキューブは49サービス・71,612件のAI回答を分析し、自社サイト引用時の社名出現率が約2.8倍で、サービス・料金・比較やトップページのほうがコラムより社名が出やすい傾向を示しています。アンダーワークスの2026年11月・1サイト1か月のログでは、回答生成クローラーがJS・CSS・画像を取得せず、llms.txtの取得も限られていました。あわせてサイト前提台帳、既存記事の4分類、作業メモの分離と指示書の階層化を紹介します。6件とも編集部では未検証です。</description>
+    </item>
   </channel>
 </rss>

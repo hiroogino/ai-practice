@@ -224,16 +224,23 @@ function renderVerificationBadge(status) {
   return `<span class="article-verification article-verification--${esc(key)}">${esc(label)}</span>`;
 }
 
-function renderLead(site, { depth, backLink = false, issueDate = "" } = {}) {
-  return `    <section class="ods-hero ods-hero--brackets site-hero--top">
+function renderLead(site, { depth, backLink = false, issueDate = "", showFrequency = !backLink } = {}) {
+  const heroClass = backLink ? "ods-hero ods-hero--brackets site-hero--top site-hero--issue" : "ods-hero ods-hero--brackets site-hero--top";
+  const copy = [
+    backLink ? `<p class="site-hero-back"><a class="ods-link" href="${homeHref(depth)}">← トップへ戻る</a></p>` : "",
+    showFrequency ? renderFrequencyBadge(site) : "",
+    renderBrandTitle(site),
+    `<p class="ods-hero__lead">${esc(site.description)}</p>`,
+    `<p class="site-hero-tagline">${esc(site.tagline)}</p>`,
+    issueDate ? `<p class="site-hero-issue"><time datetime="${esc(issueDate)}">${esc(issueDate)}</time></p>` : "",
+  ]
+    .filter(Boolean)
+    .map((line) => `          ${line}`)
+    .join("\n");
+  return `    <section class="${heroClass}">
       <div class="ods-hero__inner">
         <div class="ods-hero__copy">
-          ${backLink ? `<p class="site-hero-back"><a class="ods-link" href="${homeHref(depth)}">← トップへ戻る</a></p>` : ""}
-          ${renderFrequencyBadge(site)}
-          ${renderBrandTitle(site)}
-          <p class="ods-hero__lead">${esc(site.description)}</p>
-          <p class="site-hero-tagline">${esc(site.tagline)}</p>
-          ${issueDate ? `<p class="site-hero-issue"><time datetime="${esc(issueDate)}">${esc(issueDate)}</time></p>` : ""}
+${copy}
         </div>
       </div>
     </section>`;

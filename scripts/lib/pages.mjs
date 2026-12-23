@@ -118,7 +118,7 @@ function renderHead({ site, title, description, canonical, depth, extraHead = ""
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="${base}ds/core.css">
-  <link rel="stylesheet" href="${base}ds/theme.css">
+  <link rel="stylesheet" href="${base}ds/theme-portfolio.css">
   <link rel="stylesheet" href="${base}ds/type-media.css">
   <link rel="stylesheet" href="${base}ds/components.css">
   <link rel="stylesheet" href="${base}site.css">

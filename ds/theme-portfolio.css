@@ -3,7 +3,7 @@
  * 再生成: npm run build:tokens（元データは tokens/ の JSON）
  */
 
-:root {
+:where(:root), [data-theme="portfolio"] {
   --font-family-jp: 'IBM Plex Sans JP'; /** 日本語の本文・ボタン（見出しは 2026-12-17 から font.family.serif） */
   --font-family-latin: Geist; /** 英語ステートメント、大きな数字 */
   --font-family-mono: 'Geist Mono'; /** ラベル、番号、メタ情報 */

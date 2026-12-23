@@ -93,6 +93,9 @@ async function main() {
     const emptyIndex = await readFile(path.join(work, "index.html"), "utf8");
     const emptyFeed = await readFile(path.join(work, "feed.xml"), "utf8");
     assert(emptyIndex.includes("第1号準備中"), "empty index should show 第1号準備中");
+    assert(emptyIndex.includes("M13.2 7.2Q14.9 14.7 22.4 16.4"), "header should use the sparkle service icon");
+    assert(emptyIndex.includes('class="ods-hero__brace"'), "hero title should include amber braces");
+    assert(emptyIndex.includes("site-frequency-badge"), "hero should show the frequency pill badge");
     assert(emptyFeed.includes('<rss version="2.0">'), "empty feed should be RSS 2.0");
     assert(!emptyFeed.includes("<item>"), "empty feed should have no items");
     pass("0 published issues still build");
@@ -122,12 +125,27 @@ async function main() {
           categoryId: "marketing",
           title: "公開マーケ記事CCC",
           isHypothesis: true,
+          verification: { status: "partial", note: "一部の手順を確認済み" },
           sources: [
             {
               url: "https://x.com/example_author/status/111",
               author: "@example_author",
               publishedAt: "2026-12-18",
               type: "実践者による報告",
+            },
+          ],
+        }),
+        article({
+          id: "pub-workflow-1",
+          categoryId: "workflow",
+          title: "公開業務記事EEE",
+          verification: { status: "verified", note: "編集部で再現を確認" },
+          sources: [
+            {
+              url: "https://example.com/workflow-article",
+              author: "Workflow Author",
+              publishedAt: "2026-12-19",
+              type: "公式発表・公式資料",
             },
           ],
         }),
@@ -173,7 +191,11 @@ async function main() {
     assert(!indexHtml.includes("draft-hidden-1"), "draft article id leaked to index");
     assert(issueHtml.includes("要約") && issueHtml.includes("注目ポイント") && issueHtml.includes("実務への活かし方"), "card labels missing");
     assert(issueHtml.includes("編集部未検証"), "verification label missing");
-    assert(!issueHtml.includes("#1") && !issueHtml.includes("#01"), "sequential numbering should not appear");
+    assert(issueHtml.includes("article-verification--unverified"), "unverified badge missing");
+    assert(issueHtml.includes("article-verification--partial"), "partial badge missing");
+    assert(issueHtml.includes("article-verification--verified"), "verified badge missing");
+    assert(indexHtml.includes("{") && indexHtml.includes("AI Practice."), "branded hero title missing");
+    assert(!/(^|[^0-9A-Fa-f])#0?1(?![0-9A-Fa-f])/.test(issueHtml), "sequential numbering should not appear");
     assert(feed.includes("<item>"), "feed should contain published issue");
     assert((feed.match(/<item>/g) ?? []).length === 1, "feed should have one item per published issue");
     assert(feed.includes("https://hiroogino.github.io/ai-practice/2026-12-20/"), "feed link missing");
@@ -219,6 +241,9 @@ async function main() {
     assert(!about.includes("exclude.json"), "about.html must not mention exclude.json");
     assert(about.includes("Written with Grok"), "about.html should mention Written with Grok");
     assert(about.includes("https://forms.gle/XoEL1Zcfubtj6U7B7"), "about.html should link the contact form");
+    assert(about.includes("article-verification--unverified"), "about unverified badge missing");
+    assert(about.includes("article-verification--partial"), "about partial badge missing");
+    assert(about.includes("article-verification--verified"), "about verified badge missing");
     pass("about page public copy");
 
     console.log(results.map((r) => `OK  ${r.name}`).join("\n"));

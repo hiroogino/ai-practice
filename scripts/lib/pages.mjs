@@ -6,11 +6,11 @@ import { esc } from "./markup.mjs";
 import { isPublicIssue, publishedArticles } from "./validate.mjs";
 import { isXUrl } from "./links.mjs";
 
-const BRAND_ICON = `<svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
-  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
-  <rect x="7.25" y="7.75" width="15.5" height="14.5" rx="2" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
-  <text x="15" y="18.4" text-anchor="middle" font-family="IBM Plex Sans JP, Noto Sans JP, sans-serif" font-size="8.5" font-weight="700" fill="var(--color-icon-brand)">AI</text>
-  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+const BRAND_ICON = `<svg class="ods-header__icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="#EDA318" stroke="#1E293B" stroke-width="1.5"/>
+  <path d="M13.2 7.2Q14.9 14.7 22.4 16.4Q14.9 18.1 13.2 25.6Q11.5 18.1 4 16.4Q11.5 14.7 13.2 7.2Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M22.6 4.2Q23.2 7 26 7.6Q23.2 8.2 22.6 11Q22 8.2 19.2 7.6Q22 7 22.6 4.2Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="22.8" cy="22.4" r="2.4" fill="#D9383A" stroke="#1E293B" stroke-width="1.3"/>
 </svg>`;
 
 const EXTERNAL_ICON = `<svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg>`;
@@ -110,7 +110,8 @@ function renderHead({ site, title, description, canonical, depth, extraHead = ""
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#EDA318">
   <link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg">
-  <link rel="icon" href="${base}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="${base}favicon-32.png" sizes="32x32">
+  <link rel="icon" href="${base}favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" href="${base}apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="${base}site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,13 +210,27 @@ ${main}
 ${renderFooter({ site, depth })}`;
 }
 
+function renderFrequencyBadge(site) {
+  return `<p class="site-hero-kicker"><span class="ods-badge site-frequency-badge"><span class="ods-badge__dot" aria-hidden="true"></span>${esc(site.frequency)}</span></p>`;
+}
+
+function renderBrandTitle(site) {
+  return `<h1 class="ods-hero__title"><span class="ods-hero__brace" aria-hidden="true">{</span>${esc(site.name)}<span class="ods-hero__brace" aria-hidden="true">}</span></h1>`;
+}
+
+function renderVerificationBadge(status) {
+  const key = VERIFICATION_LABELS[status] ? status : "unverified";
+  const label = VERIFICATION_LABELS[key];
+  return `<span class="article-verification article-verification--${esc(key)}">${esc(label)}</span>`;
+}
+
 function renderLead(site, { depth, backLink = false, issueDate = "" } = {}) {
-  return `    <section class="ods-hero site-hero--top">
+  return `    <section class="ods-hero ods-hero--brackets site-hero--top">
       <div class="ods-hero__inner">
         <div class="ods-hero__copy">
           ${backLink ? `<p class="site-hero-back"><a class="ods-link" href="${homeHref(depth)}">← トップへ戻る</a></p>` : ""}
-          <p class="site-hero-kicker">${esc(site.frequency)}</p>
-          <h1 class="ods-hero__title">${esc(site.name)}</h1>
+          ${renderFrequencyBadge(site)}
+          ${renderBrandTitle(site)}
           <p class="ods-hero__lead">${esc(site.description)}</p>
           <p class="site-hero-tagline">${esc(site.tagline)}</p>
           ${issueDate ? `<p class="site-hero-issue"><time datetime="${esc(issueDate)}">${esc(issueDate)}</time></p>` : ""}
@@ -261,7 +276,7 @@ ${items}
 }
 
 function renderArticleCard(article) {
-  const verification = VERIFICATION_LABELS[article.verification?.status] || article.verification?.status || "";
+  const verificationStatus = article.verification?.status;
   const note = article.verification?.note?.trim();
   const applicationLabel = article.isHypothesis
     ? `実務への活かし方<span class="article-hypothesis">活用仮説</span>`
@@ -288,7 +303,7 @@ ${tags}
 ${renderSources(article)}
             <div class="article-block">
               <p class="article-block__label">検証状況</p>
-              <p class="article-block__text">${esc(verification)}${note ? ` — ${esc(note)}` : ""}</p>
+              <p class="article-block__text article-verification-row">${renderVerificationBadge(verificationStatus)}${note ? `<span class="article-verification__note">${esc(note)}</span>` : ""}</p>
             </div>
 ${renderCorrections(article)}
           </article>`;

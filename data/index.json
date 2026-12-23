@@ -1,5 +1,17 @@
 {
   "site_name": "AI Practice.",
-  "updated": null,
-  "issues": []
+  "updated": "2026-12-27",
+  "issues": [
+    {
+      "issueDate": "2026-12-27",
+      "file": "2026-12-27.json",
+      "article_count": 6,
+      "categories": [
+        "search",
+        "marketing",
+        "product-design",
+        "workflow"
+      ]
+    }
+  ]
 }

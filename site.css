@@ -109,6 +109,35 @@ main {
   margin: 0 0 var(--space-8);
 }
 
+.site-hero-illustration {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .site-hero--top .ods-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+    align-items: center;
+    gap: var(--space-48);
+  }
+
+  .site-hero--top .site-hero-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    max-inline-size: 400px;
+  }
+
+  .site-hero--top .site-hero-illustration img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 400px;
+    block-size: auto;
+    height: auto;
+  }
+}
+
 .site-section {
   padding-block: var(--space-48);
 

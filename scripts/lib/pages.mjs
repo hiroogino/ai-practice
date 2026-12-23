@@ -218,13 +218,20 @@ function renderBrandTitle(site) {
   return `<h1 class="ods-hero__title"><span class="ods-hero__brace" aria-hidden="true">{</span>${esc(site.name)}<span class="ods-hero__brace" aria-hidden="true">}</span></h1>`;
 }
 
+function renderHeroIllustration(depth) {
+  const src = `${prefix(depth)}assets/hero-illustration.svg`;
+  return `        <div class="site-hero-illustration">
+          <img src="${src}" alt="" aria-hidden="true" width="400" height="280" decoding="async">
+        </div>`;
+}
+
 function renderVerificationBadge(status) {
   const key = VERIFICATION_LABELS[status] ? status : "unverified";
   const label = VERIFICATION_LABELS[key];
   return `<span class="article-verification article-verification--${esc(key)}">${esc(label)}</span>`;
 }
 
-function renderLead(site, { depth, backLink = false, issueDate = "", showFrequency = !backLink } = {}) {
+function renderLead(site, { depth = 0, backLink = false, issueDate = "", showFrequency = !backLink } = {}) {
   const heroClass = backLink ? "ods-hero ods-hero--brackets site-hero--top site-hero--issue" : "ods-hero ods-hero--brackets site-hero--top";
   const copy = [
     backLink ? `<p class="site-hero-back"><a class="ods-link" href="${homeHref(depth)}">← トップへ戻る</a></p>` : "",
@@ -242,6 +249,7 @@ function renderLead(site, { depth, backLink = false, issueDate = "", showFrequen
         <div class="ods-hero__copy">
 ${copy}
         </div>
+${renderHeroIllustration(depth)}
       </div>
     </section>`;
 }

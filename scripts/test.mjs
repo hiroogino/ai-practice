@@ -96,6 +96,8 @@ async function main() {
     assert(emptyIndex.includes("M13.2 7.2Q14.9 14.7 22.4 16.4"), "header should use the sparkle service icon");
     assert(emptyIndex.includes('class="ods-hero__brace"'), "hero title should include amber braces");
     assert(emptyIndex.includes("site-frequency-badge"), "hero should show the frequency pill badge");
+    assert(emptyIndex.includes('src="./assets/hero-illustration.svg"'), "empty top page should include the hero illustration");
+    assert(emptyIndex.includes('alt="" aria-hidden="true" width="400" height="280" decoding="async"'), "hero illustration should be decorative");
     assert(emptyFeed.includes('<rss version="2.0">'), "empty feed should be RSS 2.0");
     assert(!emptyFeed.includes("<item>"), "empty feed should have no items");
     pass("0 published issues still build");
@@ -197,6 +199,10 @@ async function main() {
     assert(indexHtml.includes("{") && indexHtml.includes("AI Practice."), "branded hero title missing");
     assert(indexHtml.includes("site-frequency-badge"), "top page should keep the frequency pill badge");
     assert(!issueHtml.includes("site-frequency-badge"), "issue page should not show the frequency pill badge");
+    assert(indexHtml.includes('src="./assets/hero-illustration.svg"'), "top page should use the root-relative hero illustration");
+    assert(issueHtml.includes('src="../assets/hero-illustration.svg"'), "issue page should use the parent-relative hero illustration");
+    assert(indexHtml.includes('class="site-hero-illustration"'), "top page should wrap the hero illustration");
+    assert(issueHtml.includes('class="site-hero-illustration"'), "issue page should wrap the hero illustration");
     assert(!/(^|[^0-9A-Fa-f])#0?1(?![0-9A-Fa-f])/.test(issueHtml), "sequential numbering should not appear");
     assert(feed.includes("<item>"), "feed should contain published issue");
     assert((feed.match(/<item>/g) ?? []).length === 1, "feed should have one item per published issue");
@@ -247,6 +253,7 @@ async function main() {
     assert(about.includes("article-verification--partial"), "about partial badge missing");
     assert(about.includes("article-verification--verified"), "about verified badge missing");
     assert(!about.includes("site-frequency-badge"), "about page should not show the frequency pill badge");
+    assert(!about.includes("hero-illustration"), "about page should not include the hero illustration");
     pass("about page public copy");
 
     console.log(results.map((r) => `OK  ${r.name}`).join("\n"));

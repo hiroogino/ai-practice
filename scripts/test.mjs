@@ -195,6 +195,8 @@ async function main() {
     assert(issueHtml.includes("article-verification--partial"), "partial badge missing");
     assert(issueHtml.includes("article-verification--verified"), "verified badge missing");
     assert(indexHtml.includes("{") && indexHtml.includes("AI Practice."), "branded hero title missing");
+    assert(indexHtml.includes("site-frequency-badge"), "top page should keep the frequency pill badge");
+    assert(!issueHtml.includes("site-frequency-badge"), "issue page should not show the frequency pill badge");
     assert(!/(^|[^0-9A-Fa-f])#0?1(?![0-9A-Fa-f])/.test(issueHtml), "sequential numbering should not appear");
     assert(feed.includes("<item>"), "feed should contain published issue");
     assert((feed.match(/<item>/g) ?? []).length === 1, "feed should have one item per published issue");
@@ -244,6 +246,7 @@ async function main() {
     assert(about.includes("article-verification--unverified"), "about unverified badge missing");
     assert(about.includes("article-verification--partial"), "about partial badge missing");
     assert(about.includes("article-verification--verified"), "about verified badge missing");
+    assert(!about.includes("site-frequency-badge"), "about page should not show the frequency pill badge");
     pass("about page public copy");
 
     console.log(results.map((r) => `OK  ${r.name}`).join("\n"));

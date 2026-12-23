@@ -25,7 +25,8 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#EDA318">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="./favicon-32.png" sizes="32x32">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,11 +44,11 @@
   <header class="ods-header">
     <div class="ods-header__bar">
       <a class="ods-header__brand" href="./index.html">
-        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
-  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
-  <rect x="7.25" y="7.75" width="15.5" height="14.5" rx="2" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
-  <text x="15" y="18.4" text-anchor="middle" font-family="IBM Plex Sans JP, Noto Sans JP, sans-serif" font-size="8.5" font-weight="700" fill="var(--color-icon-brand)">AI</text>
-  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+        <svg class="ods-header__icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="#EDA318" stroke="#1E293B" stroke-width="1.5"/>
+  <path d="M13.2 7.2Q14.9 14.7 22.4 16.4Q14.9 18.1 13.2 25.6Q11.5 18.1 4 16.4Q11.5 14.7 13.2 7.2Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M22.6 4.2Q23.2 7 26 7.6Q23.2 8.2 22.6 11Q22 8.2 19.2 7.6Q22 7 22.6 4.2Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="22.8" cy="22.4" r="2.4" fill="#D9383A" stroke="#1E293B" stroke-width="1.3"/>
 </svg>
         <span class="ods-header__brand-name">AI Practice.</span>
       </a>
@@ -95,7 +96,7 @@
           <p class="site-hero-back">
             <a class="ods-link" href="./index.html">← トップへ戻る</a>
           </p>
-          <p class="site-hero-kicker">毎週日曜更新</p>
+          <p class="site-hero-kicker"><span class="ods-badge site-frequency-badge"><span class="ods-badge__dot" aria-hidden="true"></span>毎週日曜更新</span></p>
           <h1 class="ods-heading ods-heading--1">このサイトについて</h1>
           <p class="ods-hero__lead">
             AI Practice. の編集方針、情報源、AIの利用方法、訂正・削除への対応、問い合わせ窓口をまとめています。
@@ -127,7 +128,14 @@
             </p>
             <ul class="ods-list ods-list--bullet">
               <li class="ods-list__item">各記事には出典URL、発信者、公開日、情報源の種類を付け、元の投稿または元の記事へ案内します</li>
-              <li class="ods-list__item">検証状況は「編集部未検証」「一部検証」「検証済み」のいずれかで示します</li>
+              <li class="ods-list__item">
+                検証状況は次の3段階で示します
+                <span class="article-verification-legend">
+                  <span class="article-verification article-verification--unverified">編集部未検証</span>
+                  <span class="article-verification article-verification--partial">一部検証</span>
+                  <span class="article-verification article-verification--verified">検証済み</span>
+                </span>
+              </li>
             </ul>
           </section>
 

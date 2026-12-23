@@ -18,7 +18,7 @@ ai-practice/
 ├── ds/                   H-9 メディアタイプの CSS
 ├── site.css              ページ固有レイアウト
 ├── site.js               メニュー開閉
-├── assets/               ファビコンと共通 OGP 画像
+├── assets/               サービスアイコン、ファビコン、共通 OGP 画像
 ├── sitemap.xml           サイトマップ（scripts/build.mjs が自動生成）
 ├── robots.txt            クローラ向け（scripts/build.mjs が自動生成）
 ├── config/
@@ -141,7 +141,7 @@ node scripts/test.mjs
 
 ## デザイン
 
-見た目は H-9 のメディアタイプに合わせています。トークンと部品は `ds/`、ページ固有の並びは `site.css` です。ファビコンと OGP は確定デザインに差し替えられるよう、基本の枠だけ用意しています。
+見た目は H-9 のメディアタイプに合わせています。トークンと部品は `ds/`、ページ固有の並びは `site.css` です。サービスアイコンは `assets/service-icon.svg`、共通 OGP は `assets/ogp.png` です。
 
 ```bash
 node scripts/generate-ogp.mjs

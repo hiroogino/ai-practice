@@ -91,6 +91,17 @@ main {
   font-weight: var(--font-weight-bold);
 }
 
+.site-frequency-badge {
+  border-width: var(--border-width-bold);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.ods-hero__title .ods-hero__brace {
+  color: #EDA318;
+}
+
 .site-hero-back {
   display: inline-flex;
   align-items: center;
@@ -205,6 +216,49 @@ main {
 .article-block__text {
   margin: 0;
   color: var(--color-text-primary);
+}
+
+.article-verification-row,
+.article-verification-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.article-verification {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-12);
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-radius: var(--radius-full);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--typography-body-small-line-height);
+  white-space: nowrap;
+}
+
+.article-verification--unverified {
+  background-color: #FFFFFF;
+  border-color: #D6D6D6;
+  color: #1E293B;
+}
+
+.article-verification--partial {
+  background-color: #FEF3C7;
+  border-color: #1E293B;
+  color: #1E293B;
+}
+
+.article-verification--verified {
+  background-color: #1E293B;
+  border-color: #1E293B;
+  color: #FFFFFF;
+}
+
+.article-verification__note {
+  color: var(--color-text-secondary);
 }
 
 .article-hypothesis {

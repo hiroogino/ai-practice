@@ -1,0 +1,495 @@
+/**
+ * トップ・号別・このサイトについて の HTML を組み立てる。
+ */
+import { absUrl } from "./config.mjs";
+import { esc } from "./markup.mjs";
+import { isPublicIssue, publishedArticles } from "./validate.mjs";
+import { isXUrl } from "./links.mjs";
+
+const BRAND_ICON = `<svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="7.25" y="7.75" width="15.5" height="14.5" rx="2" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <text x="15" y="18.4" text-anchor="middle" font-family="IBM Plex Sans JP, Noto Sans JP, sans-serif" font-size="8.5" font-weight="700" fill="var(--color-icon-brand)">AI</text>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>`;
+
+const EXTERNAL_ICON = `<svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg>`;
+
+const X_SHARE_ICON = `<svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>`;
+
+const VERIFICATION_LABELS = {
+  unverified: "編集部未検証",
+  partial: "一部検証",
+  verified: "検証済み",
+};
+
+function prefix(depth) {
+  return depth === 0 ? "./" : "../".repeat(depth);
+}
+
+function issueHref(depth, date) {
+  return `${prefix(depth)}${date}/`;
+}
+
+function homeHref(depth) {
+  return `${prefix(depth)}index.html`;
+}
+
+function aboutHref(depth, hash = "") {
+  return `${prefix(depth)}about.html${hash}`;
+}
+
+function feedHref(depth) {
+  return `${prefix(depth)}feed.xml`;
+}
+
+function shareOnXHref(site) {
+  const via = String(site.operatorHandle || "").replace(/^@/, "");
+  const params = new URLSearchParams({
+    text: site.xShareText,
+    url: site.baseUrl,
+    via,
+  });
+  return `https://x.com/intent/post?${params.toString()}`;
+}
+
+function publicIssues(issuesOldestFirst) {
+  return issuesOldestFirst.filter((x) => isPublicIssue(x.json));
+}
+
+function categoryMap(categories) {
+  return new Map(categories.map((c) => [c.id, c]));
+}
+
+function groupedArticles(issue, categories) {
+  const articles = publishedArticles(issue);
+  return categories
+    .map((category) => ({
+      category,
+      articles: articles.filter((a) => a.categoryId === category.id),
+    }))
+    .filter((group) => group.articles.length > 0);
+}
+
+function sourceLinkLabel(url) {
+  return isXUrl(url) ? "元の投稿を見る" : "元の記事を見る";
+}
+
+function formatSourceDate(value) {
+  if (!value) return "";
+  return String(value).slice(0, 10);
+}
+
+function renderHead({ site, title, description, canonical, depth, extraHead = "" }) {
+  const base = prefix(depth);
+  const image = absUrl(site, "/assets/ogp.png");
+  return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${esc(canonical)}">
+  <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${esc(absUrl(site, "/feed.xml"))}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${esc(site.name)}">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(canonical)}">
+  <meta property="og:image" content="${esc(image)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(site.ogImageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(image)}">
+  <meta name="twitter:image:alt" content="${esc(site.ogImageAlt)}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg">
+  <link rel="icon" href="${base}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="${base}apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="${base}site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="${base}ds/core.css">
+  <link rel="stylesheet" href="${base}ds/theme.css">
+  <link rel="stylesheet" href="${base}ds/type-media.css">
+  <link rel="stylesheet" href="${base}ds/components.css">
+  <link rel="stylesheet" href="${base}site.css">
+  ${extraHead}
+</head>`;
+}
+
+function renderHeader({ site, depth, current }) {
+  const topCurrent = current === "top";
+  const aboutCurrent = current === "about";
+  return `  <a class="site-skip-link" href="#main">本文へ移動</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="${homeHref(depth)}">
+        ${BRAND_ICON}
+        <span class="ods-header__brand-name">${esc(site.name)}</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="主要ナビゲーション">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link${topCurrent ? " ods-header__link--current" : ""}" href="${homeHref(depth)}"${topCurrent ? ' aria-current="page"' : ""}>
+              <span class="ods-header__link-label">トップ</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="${homeHref(depth)}#backnumber">
+              <span class="ods-header__link-label">バックナンバー</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link${aboutCurrent ? " ods-header__link--current" : ""}" href="${aboutHref(depth)}"${aboutCurrent ? ' aria-current="page"' : ""}>
+              <span class="ods-header__link-label">このサイトについて</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+      </div>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="メニューを開く"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>`;
+}
+
+function renderFooter({ site, depth }) {
+  const base = prefix(depth);
+  return `  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">${esc(site.name)}</p>
+        <p class="site-footer-thanks">
+          <a class="ods-link" href="${aboutHref(depth, "#contact")}">このサイトについて・訂正／削除窓口</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="${feedHref(depth)}">RSS</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="${esc(shareOnXHref(site))}" target="_blank" rel="noopener noreferrer">${X_SHARE_ICON}<span>Xでシェアする</span></a>
+      </nav>
+      <p class="ods-footer__copyright">${esc(site.copyright)}</p>
+    </div>
+  </footer>
+  <script src="${base}site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+function wrapPage({ site, title, description, canonical, depth, current, main, extraHead = "" }) {
+  return `${renderHead({ site, title, description, canonical, depth, extraHead })}
+<body data-product-type="media">
+${renderHeader({ site, depth, current })}
+  <main id="main">
+${main}
+  </main>
+${renderFooter({ site, depth })}`;
+}
+
+function renderLead(site, { depth, backLink = false, issueDate = "" } = {}) {
+  return `    <section class="ods-hero site-hero--top">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          ${backLink ? `<p class="site-hero-back"><a class="ods-link" href="${homeHref(depth)}">← トップへ戻る</a></p>` : ""}
+          <p class="site-hero-kicker">${esc(site.frequency)}</p>
+          <h1 class="ods-hero__title">${esc(site.name)}</h1>
+          <p class="ods-hero__lead">${esc(site.description)}</p>
+          <p class="site-hero-tagline">${esc(site.tagline)}</p>
+          ${issueDate ? `<p class="site-hero-issue"><time datetime="${esc(issueDate)}">${esc(issueDate)}</time></p>` : ""}
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderSources(article) {
+  const types = [...new Set((article.sources ?? []).map((s) => s.type).filter(Boolean))];
+  const items = (article.sources ?? [])
+    .map((src) => {
+      const date = formatSourceDate(src.publishedAt);
+      return `                <li>
+                  <a class="ods-link site-external-link" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(sourceLinkLabel(src.url))}</span>${EXTERNAL_ICON}</a>
+                  <span class="article-source__meta">${esc(src.author)}${date ? ` ・ ${esc(date)}` : ""}</span>
+                </li>`;
+    })
+    .join("\n");
+  return `            <div class="article-block">
+              <p class="article-block__label">情報源の種類</p>
+              <p class="article-block__text">${esc(types.join(" ／ "))}</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">出典</p>
+              <ul class="article-sources">
+${items}
+              </ul>
+            </div>`;
+}
+
+function renderCorrections(article) {
+  if (!article.corrections?.length) return "";
+  const items = article.corrections
+    .map((c) => `                <li><time datetime="${esc(String(c.date).slice(0, 10))}">${esc(String(c.date).slice(0, 10))}</time> ${esc(c.summary)}</li>`)
+    .join("\n");
+  return `            <div class="article-block">
+              <p class="article-block__label">訂正</p>
+              <ul class="article-corrections">
+${items}
+              </ul>
+            </div>`;
+}
+
+function renderArticleCard(article) {
+  const verification = VERIFICATION_LABELS[article.verification?.status] || article.verification?.status || "";
+  const note = article.verification?.note?.trim();
+  const applicationLabel = article.isHypothesis
+    ? `実務への活かし方<span class="article-hypothesis">活用仮説</span>`
+    : "実務への活かし方";
+  const tags =
+    article.tags?.length > 0
+      ? `            <p class="article-tags">${article.tags.map((t) => esc(t)).join(" ／ ")}</p>`
+      : "";
+  return `          <article class="ods-card article-card" id="article-${esc(article.id)}">
+            <h3 class="ods-heading ods-heading--3">${esc(article.title)}</h3>
+${tags}
+            <div class="article-block">
+              <p class="article-block__label">要約</p>
+              <p class="article-block__text">${esc(article.summary)}</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">注目ポイント</p>
+              <p class="article-block__text">${esc(article.insight)}</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">${applicationLabel}</p>
+              <p class="article-block__text">${esc(article.application)}</p>
+            </div>
+${renderSources(article)}
+            <div class="article-block">
+              <p class="article-block__label">検証状況</p>
+              <p class="article-block__text">${esc(verification)}${note ? ` — ${esc(note)}` : ""}</p>
+            </div>
+${renderCorrections(article)}
+          </article>`;
+}
+
+function renderCategorySections(issue, categories) {
+  return groupedArticles(issue, categories)
+    .map((group, i) => {
+      const n = i + 1;
+      return `        <section class="article-section" id="category-${esc(group.category.id)}" aria-labelledby="category-heading-${n}">
+          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-${n}">${esc(group.category.nameJa)}</h2>
+          <p class="article-section__en">${esc(group.category.nameEn)}</p>
+          <div class="article-stack">
+${group.articles.map(renderArticleCard).join("\n")}
+          </div>
+        </section>`;
+    })
+    .join("\n\n");
+}
+
+function renderWeeklySummary(issue) {
+  return `        <section class="weekly-summary" aria-labelledby="weekly-summary-heading">
+          <h2 class="ods-heading ods-heading--2" id="weekly-summary-heading">今週のAI活用トレンド</h2>
+          <p class="weekly-summary__text">${esc(issue.weeklySummary)}</p>
+        </section>`;
+}
+
+function coveredCategories(issue, categories) {
+  const ids = new Set(publishedArticles(issue).map((a) => a.categoryId));
+  return categories.filter((c) => ids.has(c.id)).map((c) => c.nameJa);
+}
+
+function renderBacknumber(issuesNewestFirst, categories) {
+  if (issuesNewestFirst.length === 0) {
+    return `          <li class="ods-list__date-item">
+            <p class="archive-item__empty">公開済みの号はまだありません。</p>
+          </li>`;
+  }
+  return issuesNewestFirst
+    .map((x) => {
+      const count = publishedArticles(x.json).length;
+      const cats = coveredCategories(x.json, categories).join(" ／ ");
+      return `          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="${esc(x.json.issueDate)}">${esc(x.json.issueDate)}</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="${issueHref(0, x.json.issueDate)}">${esc(x.json.issueDate)}号</a>
+                <span class="archive-item__count">${count}件</span>
+              </div>
+              <p class="archive-item__sections">${esc(cats)}</p>
+            </div>
+          </li>`;
+    })
+    .join("\n");
+}
+
+export function renderIndexPage(site, categories, issuesOldestFirst) {
+  const published = publicIssues(issuesOldestFirst);
+  const newestFirst = [...published].reverse();
+  const latest = newestFirst[0] ?? null;
+  const title = `${site.name} — ${site.tagline}`;
+  const description = site.description;
+
+  let body;
+  if (!latest) {
+    body = `${renderLead(site)}
+
+    <section class="site-section" aria-labelledby="preparing-heading">
+      <div class="site-container site-container--reading">
+        <div class="preparing-notice">
+          <h2 class="ods-heading ods-heading--2" id="preparing-heading">第1号準備中</h2>
+          <p>最初の号を準備しています。公開までしばらくお待ちください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
+      <div class="site-container site-container--reading">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー</h2>
+        </div>
+        <ul class="ods-list ods-list--date">
+${renderBacknumber([], categories)}
+        </ul>
+      </div>
+    </section>`;
+  } else {
+    body = `${renderLead(site, { issueDate: latest.json.issueDate })}
+
+    <div class="site-section">
+      <div class="site-container site-container--reading">
+${renderWeeklySummary(latest.json)}
+${renderCategorySections(latest.json, categories)}
+        <div class="site-section__actions">
+          <a class="ods-button ods-button--primary" href="${issueHref(0, latest.json.issueDate)}">この号のページを開く</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
+      <div class="site-container site-container--reading">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全${published.length}号）</h2>
+        </div>
+        <ul class="ods-list ods-list--date">
+${renderBacknumber(newestFirst, categories)}
+        </ul>
+      </div>
+    </section>`;
+  }
+
+  return wrapPage({
+    site,
+    title,
+    description,
+    canonical: absUrl(site, "/"),
+    depth: 0,
+    current: "top",
+    main: body,
+  });
+}
+
+export function renderIssuePage(site, categories, entry, issuesOldestFirst) {
+  const published = publicIssues(issuesOldestFirst);
+  const idx = published.findIndex((x) => x.json.issueDate === entry.json.issueDate);
+  const prev = idx > 0 ? published[idx - 1] : null;
+  const next = idx < published.length - 1 ? published[idx + 1] : null;
+  const title = `${entry.json.issueDate}｜${site.name}`;
+  const description = entry.json.weeklySummary;
+
+  const prevLink = prev
+    ? `<a class="ods-button ods-button--secondary" href="${issueHref(1, prev.json.issueDate)}">前の号（${esc(prev.json.issueDate)}）</a>`
+    : `<p class="issue-footer-nav__note">最初の号です</p>`;
+  const nextLink = next
+    ? `<a class="ods-button ods-button--secondary" href="${issueHref(1, next.json.issueDate)}">次の号（${esc(next.json.issueDate)}）</a>`
+    : `<a class="ods-button ods-button--secondary" href="${homeHref(1)}#backnumber">バックナンバー一覧へ戻る</a>`;
+
+  const main = `${renderLead(site, { depth: 1, backLink: true, issueDate: entry.json.issueDate })}
+
+    <div class="site-section">
+      <div class="site-container site-container--reading">
+${renderWeeklySummary(entry.json)}
+${renderCategorySections(entry.json, categories)}
+        <nav class="issue-footer-nav" aria-label="号の移動">
+          ${prevLink}
+          ${nextLink}
+        </nav>
+      </div>
+    </div>`;
+
+  return wrapPage({
+    site,
+    title,
+    description,
+    canonical: absUrl(site, `/${entry.json.issueDate}/`),
+    depth: 1,
+    current: "issue",
+    main,
+  });
+}
+
+export function renderAboutPage(site, aboutMain) {
+  return wrapPage({
+    site,
+    title: `このサイトについて｜${site.name}`,
+    description: `${site.name} の編集方針、情報源、AIの利用、訂正・削除窓口をまとめています。`,
+    canonical: absUrl(site, "/about.html"),
+    depth: 0,
+    current: "about",
+    main: aboutMain.replace(/\n$/, ""),
+  });
+}
+
+export function renderSitemap(site, issuesOldestFirst, lastmod) {
+  const published = publicIssues(issuesOldestFirst);
+  const urls = [
+    { loc: absUrl(site, "/"), lastmod },
+    { loc: absUrl(site, "/about.html"), lastmod },
+    ...published.map((x) => ({ loc: absUrl(site, `/${x.json.issueDate}/`), lastmod: x.json.issueDate })),
+  ];
+  const body = urls
+    .map(
+      (u) => `  <url>
+    <loc>${esc(u.loc)}</loc>
+    <lastmod>${esc(u.lastmod)}</lastmod>
+  </url>`
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${body}
+</urlset>
+`;
+}
+
+export function renderRobots(site) {
+  return `User-agent: *
+Allow: /
+
+Sitemap: ${absUrl(site, "/sitemap.xml")}
+`;
+}
+
+export { categoryMap };

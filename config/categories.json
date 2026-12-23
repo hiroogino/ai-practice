@@ -1,0 +1,22 @@
+[
+  {
+    "id": "search",
+    "nameEn": "AI Search & Discovery",
+    "nameJa": "AI検索・情報発見"
+  },
+  {
+    "id": "marketing",
+    "nameEn": "AI Marketing",
+    "nameJa": "マーケティング・事業改善"
+  },
+  {
+    "id": "product-design",
+    "nameEn": "AI Product & Design",
+    "nameJa": "プロダクト・デザイン"
+  },
+  {
+    "id": "workflow",
+    "nameEn": "AI Workflow",
+    "nameJa": "業務設計・自動化"
+  }
+]

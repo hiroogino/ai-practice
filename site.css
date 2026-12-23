@@ -191,6 +191,14 @@ main {
 
 .weekly-summary__text {
   margin: 0;
+  max-inline-size: 38em;
+  max-inline-size: var(--media-body-measure);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.weekly-summary p + p {
+  margin-block-start: var(--media-paragraph-gap);
 }
 
 .article-section + .article-section {
@@ -245,7 +253,15 @@ main {
 
 .article-block__text {
   margin: 0;
+  max-inline-size: 38em;
+  max-inline-size: var(--media-body-measure);
   color: var(--color-text-primary);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.article-block p + p {
+  margin-block-start: var(--media-paragraph-gap);
 }
 
 .article-verification-row,
@@ -346,6 +362,8 @@ main {
 .archive-item__sections,
 .archive-item__empty {
   margin: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .about-stack {
@@ -360,12 +378,28 @@ main {
 .about-block {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: 0;
+}
+
+.about-block p,
+.about-block .ods-list {
+  max-inline-size: 38em;
+  max-inline-size: var(--media-body-measure);
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .about-block p {
   margin: 0;
   color: var(--color-text-primary);
+}
+
+.about-block > * + * {
+  margin-block-start: var(--space-12);
+}
+
+.about-block p + p {
+  margin-block-start: var(--media-paragraph-gap);
 }
 
 .site-footer-thanks {

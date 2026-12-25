@@ -181,6 +181,9 @@ async function main() {
     const issueHtml = await readFile(path.join(work, "2026-12-20", "index.html"), "utf8");
     const feed = await readFile(path.join(work, "feed.xml"), "utf8");
     const sitemap = await readFile(path.join(work, "sitemap.xml"), "utf8");
+    const articlesHtml = await readFile(path.join(work, "articles.html"), "utf8");
+    const bookmarksHtml = await readFile(path.join(work, "bookmarks.html"), "utf8");
+    const articlesJson = await readFile(path.join(work, "data", "articles.json"), "utf8");
 
     assert(indexHtml.includes("公開記事タイトルAAA"), "published article missing from index");
     assert(indexHtml.includes("公開マーケ記事CCC"), "second published article missing");
@@ -200,9 +203,9 @@ async function main() {
     assert(indexHtml.includes("site-frequency-badge"), "top page should keep the frequency pill badge");
     assert(!issueHtml.includes("site-frequency-badge"), "issue page should not show the frequency pill badge");
     assert(indexHtml.includes('src="./assets/hero-illustration.svg"'), "top page should use the root-relative hero illustration");
-    assert(issueHtml.includes('src="../assets/hero-illustration.svg"'), "issue page should use the parent-relative hero illustration");
+    assert(!issueHtml.includes("hero-illustration"), "issue page should not include the hero illustration");
     assert(indexHtml.includes('class="site-hero-illustration"'), "top page should wrap the hero illustration");
-    assert(issueHtml.includes('class="site-hero-illustration"'), "issue page should wrap the hero illustration");
+    assert(!issueHtml.includes('class="site-hero-illustration"'), "issue page should not wrap the hero illustration");
     assert(!/(^|[^0-9A-Fa-f])#0?1(?![0-9A-Fa-f])/.test(issueHtml), "sequential numbering should not appear");
     assert(feed.includes("<item>"), "feed should contain published issue");
     assert((feed.match(/<item>/g) ?? []).length === 1, "feed should have one item per published issue");
@@ -210,6 +213,21 @@ async function main() {
     assert(feed.includes('guid isPermaLink="true"'), "feed guid missing");
     assert(!sitemap.includes("2026-12-27"), "draft issue leaked to sitemap");
     assert(sitemap.includes("2026-12-20"), "published issue missing from sitemap");
+    assert(sitemap.includes("articles.html"), "articles page missing from sitemap");
+    assert(indexHtml.includes('href="./articles.html"'), "header should link to articles list");
+    assert(indexHtml.includes('href="./bookmarks.html"'), "header should link to bookmarks");
+    assert(indexHtml.includes("site-bookmark-toggle"), "index cards should include favorite buttons");
+    assert(indexHtml.includes("site-category-tag"), "index cards should include category badges");
+    assert(articlesHtml.includes("すべて (3)"), "articles page should list published counts");
+    assert(articlesHtml.includes("公開記事タイトルAAA"), "published article missing from articles list");
+    assert(!articlesHtml.includes("下書き記事タイトルBBB"), "draft article leaked to articles list");
+    assert(articlesHtml.includes("data-articles-search"), "articles search form missing");
+    assert(bookmarksHtml.includes("お気に入り"), "bookmarks page heading missing");
+    assert(articlesJson.includes("pub-search-1"), "articles.json should include published ids");
+    assert(!articlesJson.includes("draft-hidden-1"), "draft article leaked to articles.json");
+    const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+    assert(indexHtml.includes(beacon) && issueHtml.includes(beacon) && articlesHtml.includes(beacon) && bookmarksHtml.includes(beacon), "Cloudflare beacon missing");
+    assert(indexHtml.includes("3d3f135fa9024616bb56a9a07f6d828e"), "Cloudflare token missing");
     pass("published/draft filtering and RSS");
 
     const checked = await run("node", [path.join(work, "scripts", "check.mjs"), `--root=${work}`, "--offline"]);
@@ -254,6 +272,10 @@ async function main() {
     assert(about.includes("article-verification--verified"), "about verified badge missing");
     assert(!about.includes("site-frequency-badge"), "about page should not show the frequency pill badge");
     assert(!about.includes("hero-illustration"), "about page should not include the hero illustration");
+    assert(!articlesHtml.includes("hero-illustration"), "articles page should not include the hero illustration");
+    assert(!bookmarksHtml.includes("hero-illustration"), "bookmarks page should not include the hero illustration");
+    assert(!articlesHtml.includes("site-frequency-badge"), "articles page should not show the frequency pill badge");
+    assert(!bookmarksHtml.includes("site-frequency-badge"), "bookmarks page should not show the frequency pill badge");
     pass("about page public copy");
 
     console.log(results.map((r) => `OK  ${r.name}`).join("\n"));

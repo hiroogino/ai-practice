@@ -124,7 +124,7 @@ async function readIfExists(filePath) {
 }
 
 async function collectGeneratedFiles(root, publishedDates) {
-  const files = ["index.html", "about.html", "feed.xml", "sitemap.xml", "robots.txt"];
+  const files = ["index.html", "articles.html", "bookmarks.html", "about.html", "feed.xml", "sitemap.xml", "robots.txt", "data/articles.json"];
   for (const date of publishedDates) files.push(path.join(date, "index.html"));
   const found = [];
   for (const rel of files) {

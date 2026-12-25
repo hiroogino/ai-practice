@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * data/YYYY-MM-DD.json を検証し、
- *   - data/index.json
- *   - index.html / about.html / YYYY-MM-DD/index.html
+ *   - data/index.json / data/articles.json
+ *   - index.html / articles.html / bookmarks.html / about.html / YYYY-MM-DD/index.html
  *   - feed.xml / sitemap.xml / robots.txt
  * を生成する。公開号が0件でも空のサイトを生成する。
  *
@@ -14,7 +14,10 @@ import { fileURLToPath } from "node:url";
 import { loadCategories, loadSiteConfig } from "./lib/config.mjs";
 import { renderFeed } from "./lib/feed.mjs";
 import {
+  buildArticlesIndex,
   renderAboutPage,
+  renderArticlesPage,
+  renderBookmarksPage,
   renderIndexPage,
   renderIssuePage,
   renderRobots,
@@ -120,9 +123,16 @@ async function main() {
     })),
   };
   await writeFile(path.join(dataDir, "index.json"), JSON.stringify(index, null, 2) + "\n", "utf8");
+  await writeFile(
+    path.join(dataDir, "articles.json"),
+    JSON.stringify(buildArticlesIndex(site, categories, issues), null, 2) + "\n",
+    "utf8"
+  );
 
   const aboutMain = await readFile(aboutTemplate, "utf8");
   await writeFile(path.join(root, "index.html"), renderIndexPage(site, categories, issues), "utf8");
+  await writeFile(path.join(root, "articles.html"), renderArticlesPage(site, categories, issues), "utf8");
+  await writeFile(path.join(root, "bookmarks.html"), renderBookmarksPage(site), "utf8");
   await writeFile(path.join(root, "about.html"), renderAboutPage(site, aboutMain), "utf8");
 
   const keepDates = new Set(published.map((x) => x.json.issueDate));
@@ -138,7 +148,7 @@ async function main() {
   await writeFile(path.join(root, "robots.txt"), renderRobots(site), "utf8");
 
   console.log(
-    `OK: 公開 ${published.length} 号 / 静的HTML・feed.xml・sitemap.xml・robots.txt を更新しました` +
+    `OK: 公開 ${published.length} 号 / 静的HTML・data/articles.json・feed.xml・sitemap.xml・robots.txt を更新しました` +
       (published.length ? `（最新: ${latestDate}）` : "（第1号準備中）")
   );
 }

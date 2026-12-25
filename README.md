@@ -1,7 +1,7 @@
 # AI Practice.
 
 生成AIをマーケティング、プロダクト開発、業務設計の実務に活かすための週刊リサーチメディアです。
-`node scripts/build.mjs` でトップ・号別ページ・RSS・サイトマップを生成し、GitHub Pages で配信します。
+`node scripts/build.mjs` でトップ・記事一覧・お気に入り・号別ページ・RSS・サイトマップを生成し、GitHub Pages で配信します。
 
 - サイト: https://hiroogino.github.io/ai-practice/
 - 更新: 毎週日曜
@@ -12,21 +12,25 @@
 ```
 ai-practice/
 ├── index.html            トップページ（scripts/build.mjs が自動生成）
+├── articles.html         記事一覧・検索・カテゴリ絞り込み（scripts/build.mjs が自動生成）
+├── bookmarks.html        お気に入り（scripts/build.mjs が自動生成）
 ├── about.html            このサイトについて（scripts/build.mjs が自動生成）
 ├── YYYY-MM-DD/index.html 号別ページ（scripts/build.mjs が自動生成）
 ├── feed.xml              RSS 2.0（scripts/build.mjs が自動生成）
 ├── ds/                   H-9 メディアタイプの CSS
 ├── site.css              ページ固有レイアウト
-├── site.js               メニュー開閉
+├── site.js               メニュー開閉、検索、お気に入り、上へ戻る
 ├── assets/               サービスアイコン、ファビコン、共通 OGP 画像
 ├── sitemap.xml           サイトマップ（scripts/build.mjs が自動生成）
 ├── robots.txt            クローラ向け（scripts/build.mjs が自動生成）
 ├── config/
 │   ├── site.json         サイト名、説明、運営者、URL などの公開設定
+│   ├── analytics.json    Cloudflare Web Analytics のトークン
 │   ├── categories.json   編集カテゴリ（内部IDと英日表示名）
 │   └── exclude.example.json  除外リストの空のひな形
 ├── data/
-│   └── YYYY-MM-DD.json   1号分のデータ
+│   ├── YYYY-MM-DD.json   1号分のデータ
+│   └── articles.json     公開中の記事一覧（scripts/build.mjs が自動生成）
 ├── templates/
 │   └── about-main.html   「このサイトについて」本文
 ├── scripts/
@@ -47,8 +51,10 @@ ai-practice/
 | URL | 表示 |
 | --- | --- |
 | `./` | トップ（最新号＋バックナンバー） |
+| `./articles.html` | 公開中の記事一覧。`?category=search` でカテゴリ絞り込み、`?q=AIO` でキーワード検索（検索中は全記事が対象） |
 | `./YYYY-MM-DD/` | 指定した日曜日の号 |
 | `./about.html` | このサイトについて |
+| `./bookmarks.html` | このブラウザのお気に入り |
 | `./feed.xml` | RSS |
 
 相対パスなので、サブパス配信でも動きます。

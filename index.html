@@ -110,7 +110,7 @@
           <h1 class="ods-hero__title"><span class="ods-hero__brace" aria-hidden="true">{</span>AI Practice.<span class="ods-hero__brace" aria-hidden="true">}</span></h1>
           <p class="ods-hero__lead">マーケティング、プロダクト開発、業務設計。生成AIを実務に活かすための週刊リサーチメディア。</p>
           <p class="site-hero-tagline">AIの進化を、ビジネスの実践へ。</p>
-          <p class="site-hero-issue"><time datetime="2026-12-27">2026-12-27</time></p>
+          <p class="site-hero-issue"><time datetime="2027-01-03">2027-01-03</time></p>
         </div>
         <div class="site-hero-illustration">
           <img src="./assets/hero-illustration.svg" alt="" aria-hidden="true" width="400" height="280" decoding="async">
@@ -122,195 +122,79 @@
       <div class="site-container site-container--reading">
         <section class="weekly-summary" aria-labelledby="weekly-summary-heading">
           <h2 class="ods-heading ods-heading--2" id="weekly-summary-heading">今週のAI活用トレンド</h2>
-          <p class="weekly-summary__text">第1号では、AI検索での見え方、分析時の前提共有、既存記事の棚卸し、大規模サイト立ち上げの運用を扱います。SUBARU広報部は言及率・引用率・回答の整合度の3段階で計測し、画像の価格表をHTMLテキストへ移し、2023年方針の誤引用に対して最新版のタイトル、新旧の関係、更新日を明示しました。グラッドキューブは49サービス・71,612件のAI回答を分析し、自社サイト引用時の社名出現率が約2.8倍で、サービス・料金・比較やトップページのほうがコラムより社名が出やすい傾向を示しています。アンダーワークスの2026年11月・1サイト1か月のログでは、回答生成クローラーがJS・CSS・画像を取得せず、llms.txtの取得も限られていました。あわせてサイト前提台帳、既存記事の4分類、作業メモの分離と指示書の階層化を紹介します。6件とも編集部では未検証です。</p>
+          <p class="weekly-summary__text">第2号では、AIがデザインルールを守るための書き方、画面のずれと見切れの防ぎ方、先入観を外したレビューと日本語推敲、Figma連携の呼び出し回数の抑え方を扱います。ルールをMust / Should / Avoidの3段階にし、索引と画面テンプレートを添えた事例では、遵守率が50〜70%から80〜100%へ上がったと報告されています。LangChainは、初期向けに115部品と固定ルールを積むと表現が揃い、モデル更新後に回避ルールを削って原則を残した方が多様性と質が上がったと書いています。あわせて、ずれの4類型、面の4役割、表示ルールの穴と部品内の見切れ、要件を先に書くレビュー、Figma MCPの呼び出し予算を紹介します。4件とも編集部では未検証です。</p>
         </section>
-        <section class="article-section" id="category-search" aria-labelledby="category-heading-1">
-          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-1">AI検索・情報発見</h2>
-          <p class="article-section__en">AI Search &amp; Discovery</p>
-          <div class="article-stack">
-          <article class="ods-card article-card" id="article-subaru-aio-mention-citation-consistency" data-article-id="subaru-aio-mention-citation-consistency">
-            <div class="article-card__head">
-              <h3 class="ods-heading ods-heading--3">SUBARU広報部が言及率・引用率・回答の整合度でAI引用を測り、古い方針の誤引用に手を入れた事例</h3>
-              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="subaru-aio-mention-citation-consistency" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-            </div>
-            <p class="article-tags">AIO ／ 引用計測 ／ 情報設計</p>
-            <div class="article-block">
-              <p class="article-block__label">要約</p>
-              <p class="article-block__text">Web担当者Forumは、SUBARU広報部オウンドメディアグループが3名体制で進めたAIOの実践を報じている。評価は、AIの回答に自社名が出るか（言及率）、公式サイトが情報源として参照されるか（引用率）、伝えたい内容が正しく伝わるか（回答の整合度）の3段階。製品領域の調査では、コーポレートサイトからの引用はすべてニュースリリースで、画像として載せていた価格表をHTMLのテキストへ移した。企業の将来像や方針を問う10問では引用が398件あり、最新の2025方針が11件と最多だった一方、2023年の「新経営体制における方針」も9件参照されていた。「SUBARUは今後どのような企業を目指しているか」に最新方針まで踏まえて答えたAIは、5モデル中2つだった。改修では、これまでなかった「経営方針」というページタイトルを付け、最新方針が分かる構造にし、2023年方針と2025年方針の位置づけと関係、更新日を明記した。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">注目ポイント</p>
-              <p class="article-block__text">名前が出ることと、公式サイトが引用されること、伝えたい内容が正しく伝わることは別の段階として測られている。古い方針ページが残っていると、AIの回答は参照したページに沿って分かれやすい。価格表を画像のまま置くと、画像内の文字を読めないモデルがある、という運用上の制約も示されている。一度直して終わりではなく、見直したあとに再測定する前提が置かれている。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
-              <p class="article-block__text">コーポレートサイトやサービスサイトでは、まず「名前が出るか」「自社ページが引用されるか」「説明が最新の一次情報と一致するか」を分けて記録すると、改善箇所を切り分けやすい。料金や仕様が画像だけになっていないか、新旧の方針や料金改定が同じサイト内に並んでいないかを点検し、最新版のタイトル、旧版との関係、更新日を本文に書く。改修後は同じ質問で再測定し、変化を確認する。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">情報源の種類</p>
-              <p class="article-block__text">報道・解説記事</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">出典</p>
-              <ul class="article-sources">
-                <li>
-                  <a class="ods-link site-external-link" href="https://webtan.impress.co.jp/e/2026/12/22/53722" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
-                  <span class="article-source__meta">Web担当者Forum ・ 2026-12-22</span>
-                </li>
-              </ul>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">検証状況</p>
-              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典の講演レポートに基づく整理であり、編集部では同じ質問での再測定やサイト改修の再現は行っていない。</span></p>
-            </div>
-
-            <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=search">AI検索・情報発見</a></p>
-          </article>
-          <article class="ods-card article-card" id="article-gladcube-owned-pages-brand-mention" data-article-id="gladcube-owned-pages-brand-mention">
-            <div class="article-card__head">
-              <h3 class="ods-heading ods-heading--3">自社サイトが引用されると社名が出やすい。サービス・料金・比較ページの49サービス分析</h3>
-              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="gladcube-owned-pages-brand-mention" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-            </div>
-            <p class="article-tags">AIO ／ 引用分析 ／ 自社ページ</p>
-            <div class="article-block">
-              <p class="article-block__label">要約</p>
-              <p class="article-block__text">INSIGHT CUBEは、グラッドキューブのLLMOAで計測した49サービス・71,612件のAI回答（2026年5月26日〜11月19日）を分析した。対象は社名を含まない「おすすめを聞く質問」で、AIはAIによる概要、AIモード、ChatGPT、Perplexityの4つ。引用全体に占める自社サイトの割合は4.0%。自社サイトが引用された回答で社名が出る割合は、引用されなかった回答の約2.8倍（30サービスの中央値）で、30サービス中28サービスで高かった。一方、引用されても社名が出なかった回答はサービスごとの中央値で57%あった。サービス紹介・料金・比較のページが引用された回答では5〜6割、トップページでは66%で社名が出た。コラム・解説は自社ページ引用の29%を占めて最多だったが、社名が出たのは31%だった。同じ質問・同じAIで比べると、自社を説明するページが引用された回答の言及率は、コラム・FAQ・ニュースだけが引用された回答より平均6.9ポイント高い程度だった。記事は、数値は相関であり因果ではないと注記している。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">注目ポイント</p>
-              <p class="article-block__text">よく引用されるページと、社名が出やすいページは一致していない。コラムは引用されやすい一方、一般的な解説の根拠として使われることが多く、社名にはつながりにくい、と編集部は見ている。ページの種類による差は、同じ質問・同じAIで比べると小さくなる。自社ページを整えることは土台だが、それだけで社名が出るわけではない、という制約が本文に書かれている。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
-              <p class="article-block__text">サービス紹介、料金、比較、トップページに、誰向けの何か、価格とプランの違い、他社との違いをテキストで書く。コラムは一般論だけで終えず、自社サービスがどの課題にどう関わるかを書き、サービス・料金・比較ページへつなぐ。改善の前後では、引用の有無だけでなく、引用された回答で社名が出たかを分けて見る。外部の比較記事で自社がどう書かれているかも、あわせて確認する。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">情報源の種類</p>
-              <p class="article-block__text">実践者による報告</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">出典</p>
-              <ul class="article-sources">
-                <li>
-                  <a class="ods-link site-external-link" href="https://www.glad-cube.com/insightcube/archives/4337" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
-                  <span class="article-source__meta">INSIGHT CUBE（グラッドキューブ） ・ 2026-12-11</span>
-                </li>
-              </ul>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">検証状況</p>
-              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典は自社ツールによる計測結果であり、編集部では同じ49サービス・71,612件の再集計は行っていない。</span></p>
-            </div>
-
-            <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=search">AI検索・情報発見</a></p>
-          </article>
-          <article class="ods-card article-card" id="article-underworks-answer-crawlers-html-body" data-article-id="underworks-answer-crawlers-html-body">
-            <div class="article-card__head">
-              <h3 class="ods-heading ods-heading--3">回答生成クローラーはJSも画像も取らなかった。1サイト1か月のサーバーログ記録</h3>
-              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="underworks-answer-crawlers-html-body" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-            </div>
-            <p class="article-tags">クローラー ／ llms.txt ／ HTML本文</p>
-            <div class="article-block">
-              <p class="article-block__label">要約</p>
-              <p class="article-block__text">アンダーワークスは、自社サイトの2026年11月1か月分のサーバー記録を、クローラーごとに数えた。ChatGPTとClaudeの回答生成用クローラーは、JavaScript・CSS・画像を1回も取得していなかった。robots.txtについては、Claudeの回答生成用クローラーは読む一方、ChatGPTの回答生成用クローラーは1回も読んでいない。llms.txt（全文版を含む）を取りに来たのはClaudeの1回だけで、11月20日にllms-full.txtを読んだ記録だった。llms.txtそのもの、Google、ChatGPT、Claudeの学習用は0回だった。記事は、この数字はアンダーワークスのサイトの1か月分に限られる参考値だと明記している。そのうえで、AIに読んでほしい内容は、JavaScriptで後から描いたりllms.txtのような別ファイルに書いたりするのではなく、HTMLの本文に書くのが安全だとしている。2026年11月時点の状況であり、クローラーの動きは変わりうるとも書いている。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">注目ポイント</p>
-              <p class="article-block__text">特別なAI向けファイルを置くことより、本文のHTMLに情報があるかどうかが、この記録では先に効いている。JavaScriptで表示している文章は、JSを取得しないクローラーには届かない可能性がある。robots.txtに書くだけでは、ChatGPTの回答生成用クローラーを止めきれない、という差も記録されている。ただし観測は1サイト1か月であり、他サイトや翌月以降に同じ比率が続くとは限らない。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
-              <p class="article-block__text">料金、仕様、対象者、比較条件など、回答に使ってほしい事実は、画像やJavaScript描画だけにせず、HTMLの本文に書く。llms.txtの有無だけで対策完了とせず、主要ページの本文に同じ情報が載っているかを確認する。自社でもサーバーログを期間を区切って見ると、どのクローラーが何を取っているかを切り分けやすい。結果を一般化するときは、対象サイトと期間を必ず添える。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">情報源の種類</p>
-              <p class="article-block__text">実践者による報告</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">出典</p>
-              <ul class="article-sources">
-                <li>
-                  <a class="ods-link site-external-link" href="https://www.underworks.co.jp/dmj/ai-search-myths-facts" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
-                  <span class="article-source__meta">アンダーワークス ・ 2026-12-17</span>
-                </li>
-              </ul>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">検証状況</p>
-              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典は1サイト・2026年11月のサーバー記録であり、編集部では同じログの再計測や他サイトでの確認は行っていない。</span></p>
-            </div>
-
-            <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=search">AI検索・情報発見</a></p>
-          </article>
-          </div>
-        </section>
-
-        <section class="article-section" id="category-marketing" aria-labelledby="category-heading-2">
-          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-2">マーケティング・事業改善</h2>
-          <p class="article-section__en">AI Marketing</p>
-          <div class="article-stack">
-          <article class="ods-card article-card" id="article-site-premise-ledger-for-ga4-analysis" data-article-id="site-premise-ledger-for-ga4-analysis">
-            <div class="article-card__head">
-              <h3 class="ods-heading ods-heading--3">GA4などの分析前に「サイト前提台帳」7項目を渡し、事実と推測を分けて人が採否を決める運用</h3>
-              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="site-premise-ledger-for-ga4-analysis" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-            </div>
-            <p class="article-tags">GA4 ／ サイト分析 ／ 前提共有</p>
-            <div class="article-block">
-              <p class="article-block__label">要約</p>
-              <p class="article-block__text">Web担当者Forumは、小川卓氏が講演で示した、生成AIにサイト分析を任せるときの前提共有を報じている。AIを「分析が得意な、転職したての社員」に例え、自社サイト固有の事情を渡さないと、実行できない一般論の施策が出やすいと述べている。最初に渡す「サイト前提台帳」は7項目で、ゴールとKPI、CVの意味、顧客の実情、制約、やらないこと、用語と前提・罠、事実と学び。前提を渡したあとは、まずデータから確認できた事実を列挙させ、推測と区別する。出力形式を固定し、採用する案と公開の可否は人が判断する。講演では、AIは速度や量で人に勝っても責任は取らない、とも述べられている。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">注目ポイント</p>
-              <p class="article-block__text">分析の精度以前に、何を成果とみなし、何をやらないかが共有されていないと、提案は現場の制約から外れやすい。事実と推測を先に分けさせる手順は、人が採否を決める材料を残すための運用として位置づけられている。GA4の指標定義を人が理解していないと、誤った分析にも気づきにくい、という注意も添えられている。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
-              <p class="article-block__text">マーケティングやWeb改善の現場では、GA4やSearch Consoleの数字をAIに渡す前に、7項目を短い台帳として毎回添える。たとえば有効な問い合わせの条件、変えられない公開範囲、今期やらない施策を先に書く。出力は「確認できた事実」「推測」「提案」に分けさせ、採用と公開は担当者が決める。台帳は案件ごとに更新し、古い制約が残っていないかを分析のたびに見直す。</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">情報源の種類</p>
-              <p class="article-block__text">報道・解説記事</p>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">出典</p>
-              <ul class="article-sources">
-                <li>
-                  <a class="ods-link site-external-link" href="https://webtan.impress.co.jp/e/2026/12/16/53704" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
-                  <span class="article-source__meta">Web担当者Forum ・ 2026-12-16</span>
-                </li>
-              </ul>
-            </div>
-            <div class="article-block">
-              <p class="article-block__label">検証状況</p>
-              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典の講演レポートに基づく整理であり、編集部では同じ台帳を使った分析運用の再現は行っていない。</span></p>
-            </div>
-
-            <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=marketing">マーケティング・事業改善</a></p>
-          </article>
-          </div>
-        </section>
-
-        <section class="article-section" id="category-product-design" aria-labelledby="category-heading-3">
-          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-3">プロダクト・デザイン</h2>
+        <section class="article-section" id="category-product-design" aria-labelledby="category-heading-1">
+          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-1">プロダクト・デザイン</h2>
           <p class="article-section__en">AI Product &amp; Design</p>
           <div class="article-stack">
-          <article class="ods-card article-card" id="article-kredo-owned-media-inventory-four-way" data-article-id="kredo-owned-media-inventory-four-way">
+          <article class="ods-card article-card" id="article-design-system-rules-priority-and-guides" data-article-id="design-system-rules-priority-and-guides">
             <div class="article-card__head">
-              <h3 class="ods-heading ods-heading--3">CMS・Search Console・案内用URLを突き合わせ、既存記事を残す・更新・統合・終了に分ける手順</h3>
-              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="kredo-owned-media-inventory-four-way" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <h3 class="ods-heading ods-heading--3">AIがルールを守るデザインシステムの書き方。優先度の3段階、暫定ルールの棚卸し、書体と手引きの具体化</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="design-system-rules-priority-and-guides" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="article-tags">オウンドメディア ／ 記事棚卸し ／ 情報設計</p>
+            <p class="article-tags">デザインシステム ／ ルールの強さ ／ 手引き</p>
             <div class="article-block">
               <p class="article-block__label">要約</p>
-              <p class="article-block__text">AXメディア by Kredoは、放置したオウンドメディアを再開するときの既存記事棚卸し手順を公開している（2026年11月25日公開、2026年12月12日更新）。サイトマップだけでは、一覧から外れた旧記事や外部からリンクされているページを見落とすことがあるため、管理画面の公開記事一覧、Search Consoleで検索流入を確認できるURL、営業が顧客に案内しているURLを照合する。AIには、似たテーマの整理や、料金・提供地域・受付期間など古くなっている可能性がある記載の拾い出しを任せる。記事は「残す・更新・統合・終了」の4つに振り分け、最終判断は担当者が行う。棚卸し表には「このURLで答え続ける質問」列を加え、今も読まれている回答を上書きしないようにする。扱うテーマが変わる場合は、既存URLを書き換えず新しい記事を作る。削除する場合は、代わりの記事へ恒久リダイレクトするか、404または410を返し、一律にトップページへ転送しない。</p>
+              <p class="article-block__text">mameは、AI向けガイドラインをMust（必ず守る）、Should（推奨）、Avoid（避ける）の3段階に分け、Avoidには例外条件と代わりの方法も書く運用を公開している。ガイドラインは部品ごとに約70件あり、AIは全文を読まなかったため、各部品の定義、使い分け先、最も事故になりやすいMustを1行にした要約を、作業開始時に読む場所へ置いた。穴を埋めても遵守率は50〜70%で止まり、よく使う画面の正解テンプレートを足したあと80〜100%まで上がった。同じ条件でも回によってぶれ、軽いモデルでは数値が低めだった。LangChainは、初期モデル向けに115の再利用部品と細かい固定ルールを積むとレイアウトが繰り返され、モデル更新後に固定ルールの大半を外して原則と高い層の案内を残したところ、多様性が戻り質も上がったと書いている。ニーリーのDESIGN.mdでは、ウェイトを400 / 500 / 700に限り、中間ウェイトを使わない理由を管理負荷と表示のぶれだと残している。2026-05-08の更新では、事務担当・管理者で年齢層がやや高めという対象読者を根拠に、最小の頻出文字を14pxへ上げ、決定日も残した。使わない雰囲気として、ガラスモーフィズム、過度なグラデーション、装飾イラスト、絵文字UI、ネオン色、意味のないカラフルさ、装飾アニメを列挙している。kitadesignは、同じ売上ダッシュボードを条件ごとに3回作らせ、部品だけ渡した条件は平均$0.72・45ターン・node_modules参照が1回あたり平均25回、CLIと40行弱の手引きを足した条件は$0.44・29ターン・直書きの色0だった。各条件3回、お題は1つで、筆者は傾向だと注記している。</p>
             </div>
             <div class="article-block">
               <p class="article-block__label">注目ポイント</p>
-              <p class="article-block__text">再開時に更新日の古い記事から順に上書きすると、今も検索で読まれている回答まで消えるおそれがある、という点が手順の中心にある。閲覧数がゼロでも、計測停止や既存顧客への案内利用を確認してから終了を決める。AIは候補分けまでで、残すかどうかの判断は人が持つ。</p>
+              <p class="article-block__text">ルールを同じ重さで並べると、AIはどれが譲れないかを判断しにくい、という点が3段階化の理由として書かれている。要約は全文の代わりではなく、本体を読む入口として置かれている。テンプレートで組み方を固定したあとも、遵守率はモデルと回によって変わる。初期モデルの弱点を埋める固定ルールは、モデルが上がると表現を揃える側に回る、という整理も示されている。部品カタログだけでは使い方を探すコストが残り、引き方と見直しを書いた短い手引きを添えた条件の方が、この比較では安く、直書きの色も残らなかった。</p>
             </div>
             <div class="article-block">
               <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
-              <p class="article-block__text">プロダクトのヘルプ、料金、導入事例、オウンドメディアを見直すときは、CMS一覧、検索流入URL、営業やサポートが案内しているURLを1つの表にまとめる。各URLに「このURLで答え続ける質問」を書き、料金や条件が古ければ元のURLで更新し、テーマが変わる説明は別記事にする。統合する場合は、旧記事にしかない説明を移してからリダイレクトし、サイト内リンクも直す。初月は、流入があり担当者と案内先が決まっている記事から着手する。</p>
+              <p class="article-block__text">デザインシステムをAIに渡すときは、必ず守る項目、推奨、避ける項目を分け、避ける項目には例外と代替を書く。全部を毎回読ませる前提にせず、部品ごとの要点を短くまとめた索引を、作業開始時に読む場所へ置く。よく使う画面は正解の組み方をテンプレートとして渡し、遵守率は画面ごとに測って、モデルを替えたら測り直す。モデルの癖を抑える暫定ルールと、長く残す原則は分けて書き、モデル更新のたびに暫定ルールを棚卸しして外せるものを外す。書体は使うウェイト、最小文字サイズ、その根拠と決定日、使わない雰囲気を具体的に残す。部品を渡す場合は、部品の引き方、直書き禁止、書き終わりの見直しまで書いた短い手引きと、部品を調べる手段をセットにする。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">情報源の種類</p>
+              <p class="article-block__text">実践者による報告 ／ 公式発表・公式資料</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">出典</p>
+              <ul class="article-sources">
+                <li>
+                  <a class="ods-link site-external-link" href="https://zenn.dev/xtm_blog/articles/design-system-2026-retrospective" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">mame（クロステック・マネジメント） ・ 2026-12-23</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://www.langchain.com/blog/design-agent" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">LangChain ・ 2026-10-27</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://nealle-dev.hatenablog.com/entry/2026/12/21/180326" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">ニーリー開発ブログ ・ 2026-12-21</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://zenn.dev/kitadesign/articles/astryx-agent-comparison" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">kitadesign ・ 2026-12-25</span>
+                </li>
+              </ul>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">検証状況</p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">各出典の実践記と公式ブログに基づく整理であり、編集部では同じ遵守率の再測定、部品と手引きの比較、書体ルールの再現は行っていない。</span></p>
+            </div>
+
+            <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=product-design">プロダクト・デザイン</a></p>
+          </article>
+          <article class="ods-card article-card" id="article-design-drift-surfaces-and-clipping-checks" data-article-id="design-drift-surfaces-and-clipping-checks">
+            <div class="article-card__head">
+              <h3 class="ods-heading ods-heading--3">AIによるデザインのずれと見切れを仕組みで防ぐ。4類型、面の役割、コードでの判定</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="design-drift-surfaces-and-clipping-checks" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="article-tags">デザインのずれ ／ 面の役割 ／ 見切れ検査</p>
+            <div class="article-block">
+              <p class="article-block__label">要約</p>
+              <p class="article-block__text">Lisa Demchenkoは、画面が少しずつずれる例として4つを挙げている。トークンに近い灰色を目分量で置く、同じ灰色を別名で二重に持つ、意味のある文字色を飛ばして固定色を直に置く、同じボタンの青がデザインツールとコードで違う、の4つ。画面は一見問題なく見えるため気づきにくく、AIはファイルにあるものを複製するので、ずれが広がりやすいと書いている。outlは、一度でも再利用する部品はコンポーネントにし、似たものが必要なら既存を拡張するかバリアントを足し、本当にないときだけ新規部品を作る、と運用を公開している。Servalの創業時のデザイナーは、古い書き方と推奨が混在すると、AIがコード中の例を見て古い部品やトークンまで繰り返した、と書いている。面を page（土台）、inset（へこんだ領域）、card（ページの上に載る内容）、float（メニュー、ポップオーバー、ダイアログ）の4役割に分け、枠線は明度差、文字色はコントラスト、hoverとpressは面の色へ重ね色を混ぜる計算、影は高さの役割で決める。同じ灰色でも、カードの塗りは面のトークン、hoverは重ね色であり、役割を分けないとパレット変更まで見分けがつかない。カードの影がすでに縁を描いているのに枠線を足すと、縁が二重になる。中山氏は、表示ルールの穴として、0件・1件・複数件、未設定、長すぎて入らない、単位や形式の違い、枠そのものを出す条件、助詞・区切り・「ほか◯件」のつなぎ方を挙げている。kitadesignの比較では、テーマ変更後に注文番号が「ORD-1…」で切れた例がBとC合わせて6回中4回あり、手引き付きの条件では7桁の売上が途中で折り返した例が3回中2回あった。ただしAとBの売上は6桁で、筆者は桁数を揃えていなかったと書いている。この2つの崩れは、axeも型チェックも指摘しなかった。コメント欄では、要素ごとに scrollWidth が clientWidth を超えるかを見れば機械的に拾える、という指摘がある。rootは、デザインルール文書と部品一覧を作る入口と、138観点のコード判定を出口に置き、AIの「すべて確認した」ではなく、確認対象と判定結果が1対1で揃ったかをプログラムで確かめた。最初の試行ではバイクの2画面について1,952件の判定が返り、抜けも重複もなかった。1回のレビューは約20分かかる。PeopleXは、Storybookの iframe.html?id=... で部品単体を描画し、デザインのスクリーンショットと並べて比べる手順を公開している。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">注目ポイント</p>
+              <p class="article-block__text">ずれは、見た目が近い値や古い実装例から広がる。新規部品を足す前に既存バリアントを見る運用と、面の役割を先に決める運用は、どちらもAIが例を複製する前提に立っている。表示ルールの穴と部品内の見切れは、型チェックやアクセシビリティ検査だけでは残る。自己申告ではなく、確認対象と判定結果の対応を機械で確かめる出口と、部品単体の見た目比較を組み合わせると、人が見る場所を絞りやすい。7桁金額の折り返しは、比較条件の桁数が揃っていなかった点も本文に書かれている。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
+              <p class="article-block__text">画面を増やす前に、目分量の近い値、同値の別名、意味トークンを飛ばした直指定、デザインツールとコードの色ずれがないかを見る。新しい部品が必要に見えたら、既存バリアントで足りるかを先に確認する。面は土台、へこみ、カード、浮く面の役割で分け、面の色と hover の重ね色は別のトークンにする。古い書き方と推奨が並んでいる場合は、どちらを使うかを明示し、影と枠線を二重にしない。表示仕様では、件数、未設定、長文、単位、枠の表示条件、文言のつなぎ方を先に埋める。テーマ変更や桁数増加のあとは、部品内の見切れを要素ごとに幅の比較で機械確認し、型チェックやアクセシビリティ検査だけで完了としない。作るときに読ませるルールと、できたコードを観点ごとに判定する出口を分け、確認したと言う自己申告ではなく、対象と結果の対応を残す。見た目の比較は、部品単体のURLで行う。</p>
             </div>
             <div class="article-block">
               <p class="article-block__label">情報源の種類</p>
@@ -320,14 +204,34 @@
               <p class="article-block__label">出典</p>
               <ul class="article-sources">
                 <li>
-                  <a class="ods-link site-external-link" href="https://kredo.jp/ax-media/owned-media-relaunch-ai/" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
-                  <span class="article-source__meta">AXメディア by Kredo ・ 2026-11-25</span>
+                  <a class="ods-link site-external-link" href="https://x.com/llsbetdigital/status/2135692181427851541" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@llsbetdigital ・ 2026-12-23</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://outl.app/blog/outl-design-starts-in-figma-and-then-it-becomes-code" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">outl ・ 2026-12-21</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://x.com/i/article/2135782929716613120" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@semantic_mess ・ 2026-12-23</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://qiita.com/yoshio-nakayama/items/7c91e113ec8876378f57" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">中山（スタンバイ） ・ 2026-12-17</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://ic-root.com/works/katix/" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">root ・ 2026-12-25</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://zenn.dev/peoplex_blog/articles/2604-figma-ai-coding-practices" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">PeopleX ・ 2026-04-17</span>
                 </li>
               </ul>
             </div>
             <div class="article-block">
               <p class="article-block__label">検証状況</p>
-              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典の手順記事に基づく整理であり、編集部では同じ棚卸し手順の再現は行っていない。出典は2026年12月12日に更新されている。</span></p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">各出典の実践記と事例記事に基づく整理であり、編集部では同じずれの点検、面の役割の実装、見切れ検査、1,952件の判定再現は行っていない。部品内の見切れと scrollWidth の指摘は、同じ号の別記事で出典を示した比較記事とそのコメント欄に基づく。</span></p>
             </div>
 
             <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=product-design">プロダクト・デザイン</a></p>
@@ -335,44 +239,106 @@
           </div>
         </section>
 
-        <section class="article-section" id="category-workflow" aria-labelledby="category-heading-4">
-          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-4">業務設計・自動化</h2>
+        <section class="article-section" id="category-workflow" aria-labelledby="category-heading-2">
+          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-2">業務設計・自動化</h2>
           <p class="article-section__en">AI Workflow</p>
           <div class="article-stack">
-          <article class="ods-card article-card" id="article-lgstudio-media-launch-notes-and-review" data-article-id="lgstudio-media-launch-notes-and-review">
+          <article class="ods-card article-card" id="article-ui-review-without-preconceptions-and-japanese-proofing" data-article-id="ui-review-without-preconceptions-and-japanese-proofing">
             <div class="article-card__head">
-              <h3 class="ods-heading ods-heading--3">1万ページ超メディアの27日間立ち上げで、作業メモの分離と指示書の階層化、公開後の実物確認を行った記録</h3>
-              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="lgstudio-media-launch-notes-and-review" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <h3 class="ods-heading ods-heading--3">先入観を外すUIレビューと日本語推敲の型。要件の事前固定、制約の分離、評価シナリオ</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="ui-review-without-preconceptions-and-japanese-proofing" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="article-tags">Claude Code ／ 指示書 ／ 並列レビュー</p>
+            <p class="article-tags">UIレビュー ／ 要件固定 ／ 日本語推敲</p>
             <div class="article-block">
               <p class="article-block__label">要約</p>
-              <p class="article-block__text">ローカルグローススタジオは、全国171エリア×29職種の求人相場を扱うデータメディア（合計10,453ページ）を、着手から27日で立ち上げた過程を公開している（2026年6月24日公開、2026年11月4日更新）。作業メモについては、現役の最新版と過去の作業メモの置き場所を分け、古いメモを参照して直した設計を蒸し返す事故を減らした。AIへの指示書（CLAUDE.md）は、パソコン全体、会社全体、プロジェクト、ドキュメント置き場、データ処理、データ本体やテンプレートまで6階層にした。レビューは校閲、事実確認、情報設計などの観点別に並列で回し、当初6観点だったものを増やしている。公開後は、自分のパソコンで完成したことと、公開サイトに反映されたことは別だとして、本番サイトの実物確認を最終チェックに組み込んだ。記事は、対象メディアが2026年10月5日に提供を終了したこと、本記事は構築過程の記録として残していることを明記している。</p>
+              <p class="article-block__text">Tony Cantaveは、AIが作った画面を採点するとき、画面を見る前に依頼文を2回読み、要件を平易な言葉で書き出す手順を公開している。設定画面の例では、設定画面、フィットネスアプリ、ダークテーマに加え、その種類の画面に必要な題名、まとまった選択肢、戻る手段もリストへ足す。確認はレイアウト、文言、一貫性、端末への合い方、読みやすさの順で毎回同じにする。ダークテーマのコントラストは目分量にせず、2色を拾って比率を計算し、通常の本文は4.5対1未満なら2色と比率を記録する。好みの色使いは、依頼を満たしコントラストも通っていれば欠陥にしない。指摘できない要素があるときは、点数を下げる前に見直す。わかまつ氏は、3つのプロダクトから部品855件、トークン462件を洗い出し、同じ管理画面の中でプライマリの赤が #d90d0d と #d62022 の2つ並んでいた例を示している。推測で入れた値には「推定・要確認」と書かせ、部品台帳には「どこで使うか」「使ってはいけない場面」「似た部品との使い分け」を必須にした。ふるくらむは、「この方法では実現できなかった」とだけ書くと、あとからデザイン上の禁止だと読まれかねない、と書いている。実現したかった体験と、そのときの制約条件を分けて残す。ずれが提案、試作、実装のどこで起きたかで、次に直す場所が変わる。自分で書いた説明を、会話履歴のないAIに場面と一緒に渡し、境界の場面を足したときに想定と食い違ったことで、書いていなかった判断条件が見つかった。Doğacan Ege Altunsuは、スキルを製品と同じように扱い、良い例と悪い例、評価シナリオ、成功条件と失敗条件を持たせている。6つのスキルについて個別の試験場面を98件、組み合わせの評価を23件作り、スキルありなしの比較も行った。nihongoは、推敲の拍子に日時や「必ず」が落ちたり、依頼にない約束や数字が混ざったりするずれを、原文と直した文の前後照合で見直す候補として出す。検出結果は候補であり、最終的な数字・日付・固有名詞は送る前に人が確認する、と明記している。</p>
             </div>
             <div class="article-block">
               <p class="article-block__label">注目ポイント</p>
-              <p class="article-block__text">長期のAI作業では、メモの置き場所と指示書の階層を先に決めることが、矛盾の再発防止として書かれている。レビュー役を増やしても、見ている対象が手元の完成データだけなら、公開サイトの失敗は見つからない。感性的な品質や最終判定は人が握る、という分業も記録されている。対象メディアはすでに提供終了しており、成果の継続運用までを示す事例ではない。</p>
+              <p class="article-block__text">画面を先に見ると、依頼内容より見た目の印象で採点しやすい。好みと欠陥を分けるには、先に書いた要件リストと、計算したコントラストが材料になる。AIが埋めた値と確定した値を分けておかないと、レビューで論点と推測が混ざる。技術上の見送りを禁止事項として残すと、条件が変わったあとも案を戻せない。説明の抜けは、書いた本人が想定しやすい場面だけでは見つかりにくい。レビュー基準や推敲ルール自体も、良い例・悪い例と評価場面を持たないと、変更のたびに劣化を見逃しやすい。</p>
             </div>
             <div class="article-block">
               <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
-              <p class="article-block__text">業務設計やサイト制作でAIに実装や量産を任せるときは、最新仕様と過去メモを別フォルダに分け、指示書を全体ルールとフォルダ固有ルールに分ける。校閲、事実確認、情報設計など観点を分けて並列レビューし、指摘は一覧に残して再発を見る。「作った」と書いた機能が実在するかを検索で確かめ、公開後は本番URLで修正箇所を人が開いて確認する。自分の環境での完了と、公開面への反映は別工程として扱う。</p>
+              <p class="article-block__text">AIが作った画面を見る前に、依頼の要件と、その画面に必要な導線を書き出して照合する。確認順を固定し、ダークテーマの読みやすさは2色と比率で記録する。好みの違いは欠陥と分けて書く。AIが目分量で入れた値には推定・要確認の印を残し、部品台帳には使う場面、使ってはいけない場面、似た部品との使い分けを書く。実装できなかった案は、実現したかった体験と制約条件を分けて残す。ずれが出たら、提案、試作、実装のどこで起きたかを切り分ける。説明文は、会話の経緯を知らない別のAIに境界の場面を解かせ、聞き返しや食い違いから記述漏れを探す。AI品質レビュー基準は、良い例と悪い例、評価シナリオと一緒に更新し、変更後に同じ場面で劣化がないかを見る。日本語の推敲では、日時、条件、「必ず」などの強さ、依頼にない数字や約束が落ちたり混ざったりしていないかを、原文と直した文で照合する。</p>
             </div>
             <div class="article-block">
               <p class="article-block__label">情報源の種類</p>
-              <p class="article-block__text">実践者による報告</p>
+              <p class="article-block__text">実践者による報告 ／ 公式発表・公式資料</p>
             </div>
             <div class="article-block">
               <p class="article-block__label">出典</p>
               <ul class="article-sources">
                 <li>
-                  <a class="ods-link site-external-link" href="https://lgstudio.jp/local/claude-code-kohen/" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
-                  <span class="article-source__meta">ローカルグローススタジオ ・ 2026-06-24</span>
+                  <a class="ods-link site-external-link" href="https://dev.to/tonycantave/how-i-review-ai-generated-ui-screens-against-a-rubric-2din" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">Tony Cantave ・ 2026-12-20</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://note.com/hachi_ihcah/n/n28a17f576781" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">わかまつ（ReDesigner） ・ 2026-12-20</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://note.com/fulcrum/n/n376d2e884182" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">ふるくらむ ・ 2026-12-20</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://x.com/i/article/2136812144578465792" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@dealtunsu ・ 2026-12-26</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://github.com/AnIT012/nihongo" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">AnIT012/nihongo ・ 2026-12-24</span>
                 </li>
               </ul>
             </div>
             <div class="article-block">
               <p class="article-block__label">検証状況</p>
-              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典の実践記に基づく整理であり、編集部では同じ規模の立ち上げやレビュー運用の再現は行っていない。出典は2026年11月4日に更新されている。</span></p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">各出典の手順記事と公開リポジトリに基づく整理であり、編集部では同じルーブリック採点、部品台帳の再作成、境界場面での説明検証、日本語の前後照合は行っていない。Tony Cantaveの記事は、指定URLの証明書不一致のため、同記事が再掲されているDEV CommunityのURLを出典にした。原文は tonycantave.com に初出と再掲ページに書かれている。</span></p>
+            </div>
+
+            <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=workflow">業務設計・自動化</a></p>
+          </article>
+          <article class="ods-card article-card" id="article-figma-mcp-call-budget-and-file-hygiene" data-article-id="figma-mcp-call-budget-and-file-hygiene">
+            <div class="article-card__head">
+              <h3 class="ods-heading ods-heading--3">Figma MCP連携を崩さない呼び出し予算とファイル整備の運用ルール</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="figma-mcp-call-budget-and-file-hygiene" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="article-tags">Figma MCP ／ 呼び出し予算 ／ ファイル整備</p>
+            <div class="article-block">
+              <p class="article-block__label">要約</p>
+              <p class="article-block__text">Alexandre Jolyは、Claude CodeにFigmaのデザインシステムで画面を描かせたところ、存在しない部品を作り、色を直書きし、部品を切り離して複製した、と書いている。文章のルールを増やしても守られず、確認できる項目をFigmaの検査ルールにした。その後、1日に19のエージェントが同じファイルで動き、あるセッションは1,000回超、別のセッションは1,142回の呼び出しになった。夜に拒否が続いたとき、エージェントは1日の上限を使い切ったと報告したが、実際は一時的な抑制だった。無駄な呼び出しとして、直前の編集の再確認、2回で足りる場面での8回のスクリーンショット、複数エージェントの同時書き込みが挙がっている。予算では、書き込みは1回の呼び出しにまとめ、返り値を変更後の状態として扱い、読み直して確認しない。スクリーンショットは最大2回、同時にFigmaで作業する補助エージェントは最大2つ。「tool call limit」の拒否は1日の上限消化ではなく抑制なので、60〜90秒待ち、1回ずつ呼び出して続ける。この予算のあと、同じエージェントが最初の3画面で32回必要だった作業を、4画面目では8回で終えた。Figma公式は、MCPの呼び出し上限がプランとシートで違うと案内している。View / CollabシートとStarterプランは月20回まで。Fullシートは Professional で1日5,000回、Organization で1日7,500回、Enterprise で1日10,000回。Devシートは Professional と Organization で1日200回、Enterprise で1日600回。上限はFigmaからデータを読むツールにかかり、ファイルへ書き込む一部のツールと whoami は対象外。上限は予告なく変わりうる。権限エラーのときは whoami を実行し、ログイン中のメール、プラン、各プランでのシートを確認するよう案内している。小田原氏は、命名がばらばら、Variablesを使わず色を直書き、オートレイアウトがないファイルでは、AIが読み取れる情報も不正確になり、精度はファイルの整理度合いにほぼ比例する、と書いている。判断の理由まではMCPでは渡らない、とも書いている。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">注目ポイント</p>
+              <p class="article-block__text">文章の指示を増やすだけでは、確認できる違反は止まらなかった。呼び出し回数は、作業そのものより、確認の読み直しとスクリーンショットの取りすぎで膨らみやすい。拒否を1日の上限切れと取り違えると、待てば続けられる作業を止めてしまう。探索の前にプランとシートを確認しないと、月20回の枠で作業を始めて途中で止まるおそれがある。ファイル側の命名、Variables、オートレイアウトが整っていないと、呼び出しを節約しても読み取りの精度は上がりにくい。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
+              <p class="article-block__text">Figma MCPで画面を組む前に、whoami でプランとシートを確認し、公式の上限と照らす。書き込みは1回にまとめ、返り値を正として読み直しを省く。スクリーンショットの回数と同時作業数に上限を置き、tool call limit の拒否では60〜90秒待ってから1回ずつ続ける。文章のルールを増やす前に、色がトークンか、部品がライブラリのものか、といった確認できる項目を検査にする。Figmaファイルは、レイヤー名と部品名を揃え、色や余白は Variables に置き、オートレイアウトで組み方を残す。配置の理由やトーンの背景は、ファイルのデータだけでは渡らないので、手引きか人のレビューで補う。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">情報源の種類</p>
+              <p class="article-block__text">実践者による報告 ／ 公式発表・公式資料</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">出典</p>
+              <ul class="article-sources">
+                <li>
+                  <a class="ods-link site-external-link" href="https://x.com/i/article/2135005848573190144" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@alexandrejoly ・ 2026-12-21</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">Figma ・ 2026-12-16</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://note.com/ui_designer303/n/nd638b511c08e" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">小田原（株式会社PYSE） ・ 2026-12-25</span>
+                </li>
+              </ul>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">検証状況</p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典の実践記と公式ドキュメントに基づく整理であり、編集部では同じ呼び出し予算での再計測や、ファイル整備前後の読み取り比較は行っていない。公式ドキュメントの日付は、確認時点の Last-Modified（2026-12-16）を用いた。</span></p>
             </div>
 
             <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=workflow">業務設計・自動化</a></p>
@@ -380,7 +346,7 @@
           </div>
         </section>
         <div class="site-section__actions">
-          <a class="ods-button ods-button--primary" href="./2026-12-27/">この号のページを開く</a>
+          <a class="ods-button ods-button--primary" href="./2027-01-03/">この号のページを開く</a>
         </div>
       </div>
     </div>
@@ -388,9 +354,19 @@
     <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
       <div class="site-container site-container--reading">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全1号）</h2>
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全2号）</h2>
         </div>
         <ul class="ods-list ods-list--date">
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2027-01-03">2027-01-03</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2027-01-03/">2027-01-03号</a>
+                <span class="archive-item__count">4件</span>
+              </div>
+              <p class="archive-item__sections">プロダクト・デザイン ／ 業務設計・自動化</p>
+            </div>
+          </li>
           <li class="ods-list__date-item">
             <time class="ods-list__date" datetime="2026-12-27">2026-12-27</time>
             <div class="archive-item__main">

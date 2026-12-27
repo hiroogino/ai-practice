@@ -6,6 +6,13 @@
     <description>マーケティング、プロダクト開発、業務設計。生成AIを実務に活かすための週刊リサーチメディア。</description>
     <language>ja</language>
     <item>
+      <title>AI Practice. 2027-01-03</title>
+      <link>https://hiroogino.github.io/ai-practice/2027-01-03/</link>
+      <guid isPermaLink="true">https://hiroogino.github.io/ai-practice/2027-01-03/</guid>
+      <pubDate>Sat, 02 Jan 2027 15:00:00 +0000</pubDate>
+      <description>第2号では、AIがデザインルールを守るための書き方、画面のずれと見切れの防ぎ方、先入観を外したレビューと日本語推敲、Figma連携の呼び出し回数の抑え方を扱います。ルールをMust / Should / Avoidの3段階にし、索引と画面テンプレートを添えた事例では、遵守率が50〜70%から80〜100%へ上がったと報告されています。LangChainは、初期向けに115部品と固定ルールを積むと表現が揃い、モデル更新後に回避ルールを削って原則を残した方が多様性と質が上がったと書いています。あわせて、ずれの4類型、面の4役割、表示ルールの穴と部品内の見切れ、要件を先に書くレビュー、Figma MCPの呼び出し予算を紹介します。4件とも編集部では未検証です。</description>
+    </item>
+    <item>
       <title>AI Practice. 2026-12-27</title>
       <link>https://hiroogino.github.io/ai-practice/2026-12-27/</link>
       <guid isPermaLink="true">https://hiroogino.github.io/ai-practice/2026-12-27/</guid>

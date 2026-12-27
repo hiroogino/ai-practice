@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027-01-03｜AI Practice.</title>
+  <meta name="description" content="第2号では、AIがデザインルールを守るための書き方、画面のずれと見切れの防ぎ方、先入観を外したレビューと日本語推敲、Figma連携の呼び出し回数の抑え方を扱います。ルールをMust / Should / Avoidの3段階にし、索引と画面テンプレートを添えた事例では、遵守率が50〜70%から80〜100%へ上がったと報告されています。LangChainは、初期向けに115部品と固定ルールを積むと表現が揃い、モデル更新後に回避ルールを削って原則を残した方が多様性と質が上がったと書いています。あわせて、ずれの4類型、面の4役割、表示ルールの穴と部品内の見切れ、要件を先に書くレビュー、Figma MCPの呼び出し予算を紹介します。4件とも編集部では未検証です。">
+  <link rel="canonical" href="https://hiroogino.github.io/ai-practice/2027-01-03/">
+  <link rel="alternate" type="application/rss+xml" title="AI Practice." href="https://hiroogino.github.io/ai-practice/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Practice.">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="2027-01-03｜AI Practice.">
+  <meta property="og:description" content="第2号では、AIがデザインルールを守るための書き方、画面のずれと見切れの防ぎ方、先入観を外したレビューと日本語推敲、Figma連携の呼び出し回数の抑え方を扱います。ルールをMust / Should / Avoidの3段階にし、索引と画面テンプレートを添えた事例では、遵守率が50〜70%から80〜100%へ上がったと報告されています。LangChainは、初期向けに115部品と固定ルールを積むと表現が揃い、モデル更新後に回避ルールを削って原則を残した方が多様性と質が上がったと書いています。あわせて、ずれの4類型、面の4役割、表示ルールの穴と部品内の見切れ、要件を先に書くレビュー、Figma MCPの呼び出し予算を紹介します。4件とも編集部では未検証です。">
+  <meta property="og:url" content="https://hiroogino.github.io/ai-practice/2027-01-03/">
+  <meta property="og:image" content="https://hiroogino.github.io/ai-practice/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Practice. — 毎週日曜更新。AIの進化を、ビジネスの実践へ。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027-01-03｜AI Practice.">
+  <meta name="twitter:description" content="第2号では、AIがデザインルールを守るための書き方、画面のずれと見切れの防ぎ方、先入観を外したレビューと日本語推敲、Figma連携の呼び出し回数の抑え方を扱います。ルールをMust / Should / Avoidの3段階にし、索引と画面テンプレートを添えた事例では、遵守率が50〜70%から80〜100%へ上がったと報告されています。LangChainは、初期向けに115部品と固定ルールを積むと表現が揃い、モデル更新後に回避ルールを削って原則を残した方が多様性と質が上がったと書いています。あわせて、ずれの4類型、面の4役割、表示ルールの穴と部品内の見切れ、要件を先に書くレビュー、Figma MCPの呼び出し予算を紹介します。4件とも編集部では未検証です。">
+  <meta name="twitter:image" content="https://hiroogino.github.io/ai-practice/assets/ogp.png">
+  <meta name="twitter:image:alt" content="AI Practice. — 毎週日曜更新。AIの進化を、ビジネスの実践へ。">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../ds/core.css">
+  <link rel="stylesheet" href="../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../ds/type-media.css">
+  <link rel="stylesheet" href="../ds/components.css">
+  <link rel="stylesheet" href="../site.css">
+  
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">本文へ移動</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="../index.html">
+        <svg class="ods-header__icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="#EDA318" stroke="#1E293B" stroke-width="1.5"/>
+  <path d="M13.2 7.2Q14.9 14.7 22.4 16.4Q14.9 18.1 13.2 25.6Q11.5 18.1 4 16.4Q11.5 14.7 13.2 7.2Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M22.6 4.2Q23.2 7 26 7.6Q23.2 8.2 22.6 11Q22 8.2 19.2 7.6Q22 7 22.6 4.2Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="22.8" cy="22.4" r="2.4" fill="#D9383A" stroke="#1E293B" stroke-width="1.3"/>
+</svg>
+        <span class="ods-header__brand-name">AI Practice.</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="主要ナビゲーション">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html">
+              <span class="ods-header__link-label">トップ</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../articles.html">
+              <span class="ods-header__link-label">記事一覧</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html#backnumber">
+              <span class="ods-header__link-label">バックナンバー</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">お気に入り</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../about.html">
+              <span class="ods-header__link-label">このサイトについて</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+      </div>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="メニューを開く"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero ods-hero--brackets site-hero--top site-hero--issue">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <p class="site-hero-back"><a class="ods-link" href="../index.html">← トップへ戻る</a></p>
+          <h1 class="ods-hero__title"><span class="ods-hero__brace" aria-hidden="true">{</span>AI Practice.<span class="ods-hero__brace" aria-hidden="true">}</span></h1>
+          <p class="ods-hero__lead">マーケティング、プロダクト開発、業務設計。生成AIを実務に活かすための週刊リサーチメディア。</p>
+          <p class="site-hero-tagline">AIの進化を、ビジネスの実践へ。</p>
+          <p class="site-hero-issue"><time datetime="2027-01-03">2027-01-03</time></p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="site-section">
+      <div class="site-container site-container--reading">
+        <section class="weekly-summary" aria-labelledby="weekly-summary-heading">
+          <h2 class="ods-heading ods-heading--2" id="weekly-summary-heading">今週のAI活用トレンド</h2>
+          <p class="weekly-summary__text">第2号では、AIがデザインルールを守るための書き方、画面のずれと見切れの防ぎ方、先入観を外したレビューと日本語推敲、Figma連携の呼び出し回数の抑え方を扱います。ルールをMust / Should / Avoidの3段階にし、索引と画面テンプレートを添えた事例では、遵守率が50〜70%から80〜100%へ上がったと報告されています。LangChainは、初期向けに115部品と固定ルールを積むと表現が揃い、モデル更新後に回避ルールを削って原則を残した方が多様性と質が上がったと書いています。あわせて、ずれの4類型、面の4役割、表示ルールの穴と部品内の見切れ、要件を先に書くレビュー、Figma MCPの呼び出し予算を紹介します。4件とも編集部では未検証です。</p>
+        </section>
+        <section class="article-section" id="category-product-design" aria-labelledby="category-heading-1">
+          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-1">プロダクト・デザイン</h2>
+          <p class="article-section__en">AI Product &amp; Design</p>
+          <div class="article-stack">
+          <article class="ods-card article-card" id="article-design-system-rules-priority-and-guides" data-article-id="design-system-rules-priority-and-guides">
+            <div class="article-card__head">
+              <h3 class="ods-heading ods-heading--3">AIがルールを守るデザインシステムの書き方。優先度の3段階、暫定ルールの棚卸し、書体と手引きの具体化</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="design-system-rules-priority-and-guides" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="article-tags">デザインシステム ／ ルールの強さ ／ 手引き</p>
+            <div class="article-block">
+              <p class="article-block__label">要約</p>
+              <p class="article-block__text">mameは、AI向けガイドラインをMust（必ず守る）、Should（推奨）、Avoid（避ける）の3段階に分け、Avoidには例外条件と代わりの方法も書く運用を公開している。ガイドラインは部品ごとに約70件あり、AIは全文を読まなかったため、各部品の定義、使い分け先、最も事故になりやすいMustを1行にした要約を、作業開始時に読む場所へ置いた。穴を埋めても遵守率は50〜70%で止まり、よく使う画面の正解テンプレートを足したあと80〜100%まで上がった。同じ条件でも回によってぶれ、軽いモデルでは数値が低めだった。LangChainは、初期モデル向けに115の再利用部品と細かい固定ルールを積むとレイアウトが繰り返され、モデル更新後に固定ルールの大半を外して原則と高い層の案内を残したところ、多様性が戻り質も上がったと書いている。ニーリーのDESIGN.mdでは、ウェイトを400 / 500 / 700に限り、中間ウェイトを使わない理由を管理負荷と表示のぶれだと残している。2026-05-08の更新では、事務担当・管理者で年齢層がやや高めという対象読者を根拠に、最小の頻出文字を14pxへ上げ、決定日も残した。使わない雰囲気として、ガラスモーフィズム、過度なグラデーション、装飾イラスト、絵文字UI、ネオン色、意味のないカラフルさ、装飾アニメを列挙している。kitadesignは、同じ売上ダッシュボードを条件ごとに3回作らせ、部品だけ渡した条件は平均$0.72・45ターン・node_modules参照が1回あたり平均25回、CLIと40行弱の手引きを足した条件は$0.44・29ターン・直書きの色0だった。各条件3回、お題は1つで、筆者は傾向だと注記している。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">注目ポイント</p>
+              <p class="article-block__text">ルールを同じ重さで並べると、AIはどれが譲れないかを判断しにくい、という点が3段階化の理由として書かれている。要約は全文の代わりではなく、本体を読む入口として置かれている。テンプレートで組み方を固定したあとも、遵守率はモデルと回によって変わる。初期モデルの弱点を埋める固定ルールは、モデルが上がると表現を揃える側に回る、という整理も示されている。部品カタログだけでは使い方を探すコストが残り、引き方と見直しを書いた短い手引きを添えた条件の方が、この比較では安く、直書きの色も残らなかった。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
+              <p class="article-block__text">デザインシステムをAIに渡すときは、必ず守る項目、推奨、避ける項目を分け、避ける項目には例外と代替を書く。全部を毎回読ませる前提にせず、部品ごとの要点を短くまとめた索引を、作業開始時に読む場所へ置く。よく使う画面は正解の組み方をテンプレートとして渡し、遵守率は画面ごとに測って、モデルを替えたら測り直す。モデルの癖を抑える暫定ルールと、長く残す原則は分けて書き、モデル更新のたびに暫定ルールを棚卸しして外せるものを外す。書体は使うウェイト、最小文字サイズ、その根拠と決定日、使わない雰囲気を具体的に残す。部品を渡す場合は、部品の引き方、直書き禁止、書き終わりの見直しまで書いた短い手引きと、部品を調べる手段をセットにする。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">情報源の種類</p>
+              <p class="article-block__text">実践者による報告 ／ 公式発表・公式資料</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">出典</p>
+              <ul class="article-sources">
+                <li>
+                  <a class="ods-link site-external-link" href="https://zenn.dev/xtm_blog/articles/design-system-2026-retrospective" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">mame（クロステック・マネジメント） ・ 2026-12-23</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://www.langchain.com/blog/design-agent" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">LangChain ・ 2026-10-27</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://nealle-dev.hatenablog.com/entry/2026/12/21/180326" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">ニーリー開発ブログ ・ 2026-12-21</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://zenn.dev/kitadesign/articles/astryx-agent-comparison" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">kitadesign ・ 2026-12-25</span>
+                </li>
+              </ul>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">検証状況</p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">各出典の実践記と公式ブログに基づく整理であり、編集部では同じ遵守率の再測定、部品と手引きの比較、書体ルールの再現は行っていない。</span></p>
+            </div>
+
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=product-design">プロダクト・デザイン</a></p>
+          </article>
+          <article class="ods-card article-card" id="article-design-drift-surfaces-and-clipping-checks" data-article-id="design-drift-surfaces-and-clipping-checks">
+            <div class="article-card__head">
+              <h3 class="ods-heading ods-heading--3">AIによるデザインのずれと見切れを仕組みで防ぐ。4類型、面の役割、コードでの判定</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="design-drift-surfaces-and-clipping-checks" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="article-tags">デザインのずれ ／ 面の役割 ／ 見切れ検査</p>
+            <div class="article-block">
+              <p class="article-block__label">要約</p>
+              <p class="article-block__text">Lisa Demchenkoは、画面が少しずつずれる例として4つを挙げている。トークンに近い灰色を目分量で置く、同じ灰色を別名で二重に持つ、意味のある文字色を飛ばして固定色を直に置く、同じボタンの青がデザインツールとコードで違う、の4つ。画面は一見問題なく見えるため気づきにくく、AIはファイルにあるものを複製するので、ずれが広がりやすいと書いている。outlは、一度でも再利用する部品はコンポーネントにし、似たものが必要なら既存を拡張するかバリアントを足し、本当にないときだけ新規部品を作る、と運用を公開している。Servalの創業時のデザイナーは、古い書き方と推奨が混在すると、AIがコード中の例を見て古い部品やトークンまで繰り返した、と書いている。面を page（土台）、inset（へこんだ領域）、card（ページの上に載る内容）、float（メニュー、ポップオーバー、ダイアログ）の4役割に分け、枠線は明度差、文字色はコントラスト、hoverとpressは面の色へ重ね色を混ぜる計算、影は高さの役割で決める。同じ灰色でも、カードの塗りは面のトークン、hoverは重ね色であり、役割を分けないとパレット変更まで見分けがつかない。カードの影がすでに縁を描いているのに枠線を足すと、縁が二重になる。中山氏は、表示ルールの穴として、0件・1件・複数件、未設定、長すぎて入らない、単位や形式の違い、枠そのものを出す条件、助詞・区切り・「ほか◯件」のつなぎ方を挙げている。kitadesignの比較では、テーマ変更後に注文番号が「ORD-1…」で切れた例がBとC合わせて6回中4回あり、手引き付きの条件では7桁の売上が途中で折り返した例が3回中2回あった。ただしAとBの売上は6桁で、筆者は桁数を揃えていなかったと書いている。この2つの崩れは、axeも型チェックも指摘しなかった。コメント欄では、要素ごとに scrollWidth が clientWidth を超えるかを見れば機械的に拾える、という指摘がある。rootは、デザインルール文書と部品一覧を作る入口と、138観点のコード判定を出口に置き、AIの「すべて確認した」ではなく、確認対象と判定結果が1対1で揃ったかをプログラムで確かめた。最初の試行ではバイクの2画面について1,952件の判定が返り、抜けも重複もなかった。1回のレビューは約20分かかる。PeopleXは、Storybookの iframe.html?id=... で部品単体を描画し、デザインのスクリーンショットと並べて比べる手順を公開している。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">注目ポイント</p>
+              <p class="article-block__text">ずれは、見た目が近い値や古い実装例から広がる。新規部品を足す前に既存バリアントを見る運用と、面の役割を先に決める運用は、どちらもAIが例を複製する前提に立っている。表示ルールの穴と部品内の見切れは、型チェックやアクセシビリティ検査だけでは残る。自己申告ではなく、確認対象と判定結果の対応を機械で確かめる出口と、部品単体の見た目比較を組み合わせると、人が見る場所を絞りやすい。7桁金額の折り返しは、比較条件の桁数が揃っていなかった点も本文に書かれている。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
+              <p class="article-block__text">画面を増やす前に、目分量の近い値、同値の別名、意味トークンを飛ばした直指定、デザインツールとコードの色ずれがないかを見る。新しい部品が必要に見えたら、既存バリアントで足りるかを先に確認する。面は土台、へこみ、カード、浮く面の役割で分け、面の色と hover の重ね色は別のトークンにする。古い書き方と推奨が並んでいる場合は、どちらを使うかを明示し、影と枠線を二重にしない。表示仕様では、件数、未設定、長文、単位、枠の表示条件、文言のつなぎ方を先に埋める。テーマ変更や桁数増加のあとは、部品内の見切れを要素ごとに幅の比較で機械確認し、型チェックやアクセシビリティ検査だけで完了としない。作るときに読ませるルールと、できたコードを観点ごとに判定する出口を分け、確認したと言う自己申告ではなく、対象と結果の対応を残す。見た目の比較は、部品単体のURLで行う。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">情報源の種類</p>
+              <p class="article-block__text">実践者による報告</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">出典</p>
+              <ul class="article-sources">
+                <li>
+                  <a class="ods-link site-external-link" href="https://x.com/llsbetdigital/status/2135692181427851541" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@llsbetdigital ・ 2026-12-23</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://outl.app/blog/outl-design-starts-in-figma-and-then-it-becomes-code" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">outl ・ 2026-12-21</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://x.com/i/article/2135782929716613120" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@semantic_mess ・ 2026-12-23</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://qiita.com/yoshio-nakayama/items/7c91e113ec8876378f57" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">中山（スタンバイ） ・ 2026-12-17</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://ic-root.com/works/katix/" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">root ・ 2026-12-25</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://zenn.dev/peoplex_blog/articles/2604-figma-ai-coding-practices" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">PeopleX ・ 2026-04-17</span>
+                </li>
+              </ul>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">検証状況</p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">各出典の実践記と事例記事に基づく整理であり、編集部では同じずれの点検、面の役割の実装、見切れ検査、1,952件の判定再現は行っていない。部品内の見切れと scrollWidth の指摘は、同じ号の別記事で出典を示した比較記事とそのコメント欄に基づく。</span></p>
+            </div>
+
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=product-design">プロダクト・デザイン</a></p>
+          </article>
+          </div>
+        </section>
+
+        <section class="article-section" id="category-workflow" aria-labelledby="category-heading-2">
+          <h2 class="ods-heading ods-heading--2 article-section__title" id="category-heading-2">業務設計・自動化</h2>
+          <p class="article-section__en">AI Workflow</p>
+          <div class="article-stack">
+          <article class="ods-card article-card" id="article-ui-review-without-preconceptions-and-japanese-proofing" data-article-id="ui-review-without-preconceptions-and-japanese-proofing">
+            <div class="article-card__head">
+              <h3 class="ods-heading ods-heading--3">先入観を外すUIレビューと日本語推敲の型。要件の事前固定、制約の分離、評価シナリオ</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="ui-review-without-preconceptions-and-japanese-proofing" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="article-tags">UIレビュー ／ 要件固定 ／ 日本語推敲</p>
+            <div class="article-block">
+              <p class="article-block__label">要約</p>
+              <p class="article-block__text">Tony Cantaveは、AIが作った画面を採点するとき、画面を見る前に依頼文を2回読み、要件を平易な言葉で書き出す手順を公開している。設定画面の例では、設定画面、フィットネスアプリ、ダークテーマに加え、その種類の画面に必要な題名、まとまった選択肢、戻る手段もリストへ足す。確認はレイアウト、文言、一貫性、端末への合い方、読みやすさの順で毎回同じにする。ダークテーマのコントラストは目分量にせず、2色を拾って比率を計算し、通常の本文は4.5対1未満なら2色と比率を記録する。好みの色使いは、依頼を満たしコントラストも通っていれば欠陥にしない。指摘できない要素があるときは、点数を下げる前に見直す。わかまつ氏は、3つのプロダクトから部品855件、トークン462件を洗い出し、同じ管理画面の中でプライマリの赤が #d90d0d と #d62022 の2つ並んでいた例を示している。推測で入れた値には「推定・要確認」と書かせ、部品台帳には「どこで使うか」「使ってはいけない場面」「似た部品との使い分け」を必須にした。ふるくらむは、「この方法では実現できなかった」とだけ書くと、あとからデザイン上の禁止だと読まれかねない、と書いている。実現したかった体験と、そのときの制約条件を分けて残す。ずれが提案、試作、実装のどこで起きたかで、次に直す場所が変わる。自分で書いた説明を、会話履歴のないAIに場面と一緒に渡し、境界の場面を足したときに想定と食い違ったことで、書いていなかった判断条件が見つかった。Doğacan Ege Altunsuは、スキルを製品と同じように扱い、良い例と悪い例、評価シナリオ、成功条件と失敗条件を持たせている。6つのスキルについて個別の試験場面を98件、組み合わせの評価を23件作り、スキルありなしの比較も行った。nihongoは、推敲の拍子に日時や「必ず」が落ちたり、依頼にない約束や数字が混ざったりするずれを、原文と直した文の前後照合で見直す候補として出す。検出結果は候補であり、最終的な数字・日付・固有名詞は送る前に人が確認する、と明記している。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">注目ポイント</p>
+              <p class="article-block__text">画面を先に見ると、依頼内容より見た目の印象で採点しやすい。好みと欠陥を分けるには、先に書いた要件リストと、計算したコントラストが材料になる。AIが埋めた値と確定した値を分けておかないと、レビューで論点と推測が混ざる。技術上の見送りを禁止事項として残すと、条件が変わったあとも案を戻せない。説明の抜けは、書いた本人が想定しやすい場面だけでは見つかりにくい。レビュー基準や推敲ルール自体も、良い例・悪い例と評価場面を持たないと、変更のたびに劣化を見逃しやすい。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
+              <p class="article-block__text">AIが作った画面を見る前に、依頼の要件と、その画面に必要な導線を書き出して照合する。確認順を固定し、ダークテーマの読みやすさは2色と比率で記録する。好みの違いは欠陥と分けて書く。AIが目分量で入れた値には推定・要確認の印を残し、部品台帳には使う場面、使ってはいけない場面、似た部品との使い分けを書く。実装できなかった案は、実現したかった体験と制約条件を分けて残す。ずれが出たら、提案、試作、実装のどこで起きたかを切り分ける。説明文は、会話の経緯を知らない別のAIに境界の場面を解かせ、聞き返しや食い違いから記述漏れを探す。AI品質レビュー基準は、良い例と悪い例、評価シナリオと一緒に更新し、変更後に同じ場面で劣化がないかを見る。日本語の推敲では、日時、条件、「必ず」などの強さ、依頼にない数字や約束が落ちたり混ざったりしていないかを、原文と直した文で照合する。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">情報源の種類</p>
+              <p class="article-block__text">実践者による報告 ／ 公式発表・公式資料</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">出典</p>
+              <ul class="article-sources">
+                <li>
+                  <a class="ods-link site-external-link" href="https://dev.to/tonycantave/how-i-review-ai-generated-ui-screens-against-a-rubric-2din" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">Tony Cantave ・ 2026-12-20</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://note.com/hachi_ihcah/n/n28a17f576781" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">わかまつ（ReDesigner） ・ 2026-12-20</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://note.com/fulcrum/n/n376d2e884182" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">ふるくらむ ・ 2026-12-20</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://x.com/i/article/2136812144578465792" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@dealtunsu ・ 2026-12-26</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://github.com/AnIT012/nihongo" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">AnIT012/nihongo ・ 2026-12-24</span>
+                </li>
+              </ul>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">検証状況</p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">各出典の手順記事と公開リポジトリに基づく整理であり、編集部では同じルーブリック採点、部品台帳の再作成、境界場面での説明検証、日本語の前後照合は行っていない。Tony Cantaveの記事は、指定URLの証明書不一致のため、同記事が再掲されているDEV CommunityのURLを出典にした。原文は tonycantave.com に初出と再掲ページに書かれている。</span></p>
+            </div>
+
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=workflow">業務設計・自動化</a></p>
+          </article>
+          <article class="ods-card article-card" id="article-figma-mcp-call-budget-and-file-hygiene" data-article-id="figma-mcp-call-budget-and-file-hygiene">
+            <div class="article-card__head">
+              <h3 class="ods-heading ods-heading--3">Figma MCP連携を崩さない呼び出し予算とファイル整備の運用ルール</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="figma-mcp-call-budget-and-file-hygiene" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="article-tags">Figma MCP ／ 呼び出し予算 ／ ファイル整備</p>
+            <div class="article-block">
+              <p class="article-block__label">要約</p>
+              <p class="article-block__text">Alexandre Jolyは、Claude CodeにFigmaのデザインシステムで画面を描かせたところ、存在しない部品を作り、色を直書きし、部品を切り離して複製した、と書いている。文章のルールを増やしても守られず、確認できる項目をFigmaの検査ルールにした。その後、1日に19のエージェントが同じファイルで動き、あるセッションは1,000回超、別のセッションは1,142回の呼び出しになった。夜に拒否が続いたとき、エージェントは1日の上限を使い切ったと報告したが、実際は一時的な抑制だった。無駄な呼び出しとして、直前の編集の再確認、2回で足りる場面での8回のスクリーンショット、複数エージェントの同時書き込みが挙がっている。予算では、書き込みは1回の呼び出しにまとめ、返り値を変更後の状態として扱い、読み直して確認しない。スクリーンショットは最大2回、同時にFigmaで作業する補助エージェントは最大2つ。「tool call limit」の拒否は1日の上限消化ではなく抑制なので、60〜90秒待ち、1回ずつ呼び出して続ける。この予算のあと、同じエージェントが最初の3画面で32回必要だった作業を、4画面目では8回で終えた。Figma公式は、MCPの呼び出し上限がプランとシートで違うと案内している。View / CollabシートとStarterプランは月20回まで。Fullシートは Professional で1日5,000回、Organization で1日7,500回、Enterprise で1日10,000回。Devシートは Professional と Organization で1日200回、Enterprise で1日600回。上限はFigmaからデータを読むツールにかかり、ファイルへ書き込む一部のツールと whoami は対象外。上限は予告なく変わりうる。権限エラーのときは whoami を実行し、ログイン中のメール、プラン、各プランでのシートを確認するよう案内している。小田原氏は、命名がばらばら、Variablesを使わず色を直書き、オートレイアウトがないファイルでは、AIが読み取れる情報も不正確になり、精度はファイルの整理度合いにほぼ比例する、と書いている。判断の理由まではMCPでは渡らない、とも書いている。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">注目ポイント</p>
+              <p class="article-block__text">文章の指示を増やすだけでは、確認できる違反は止まらなかった。呼び出し回数は、作業そのものより、確認の読み直しとスクリーンショットの取りすぎで膨らみやすい。拒否を1日の上限切れと取り違えると、待てば続けられる作業を止めてしまう。探索の前にプランとシートを確認しないと、月20回の枠で作業を始めて途中で止まるおそれがある。ファイル側の命名、Variables、オートレイアウトが整っていないと、呼び出しを節約しても読み取りの精度は上がりにくい。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">実務への活かし方<span class="article-hypothesis">活用仮説</span></p>
+              <p class="article-block__text">Figma MCPで画面を組む前に、whoami でプランとシートを確認し、公式の上限と照らす。書き込みは1回にまとめ、返り値を正として読み直しを省く。スクリーンショットの回数と同時作業数に上限を置き、tool call limit の拒否では60〜90秒待ってから1回ずつ続ける。文章のルールを増やす前に、色がトークンか、部品がライブラリのものか、といった確認できる項目を検査にする。Figmaファイルは、レイヤー名と部品名を揃え、色や余白は Variables に置き、オートレイアウトで組み方を残す。配置の理由やトーンの背景は、ファイルのデータだけでは渡らないので、手引きか人のレビューで補う。</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">情報源の種類</p>
+              <p class="article-block__text">実践者による報告 ／ 公式発表・公式資料</p>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">出典</p>
+              <ul class="article-sources">
+                <li>
+                  <a class="ods-link site-external-link" href="https://x.com/i/article/2135005848573190144" target="_blank" rel="noopener noreferrer"><span>元の投稿を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">@alexandrejoly ・ 2026-12-21</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">Figma ・ 2026-12-16</span>
+                </li>
+                <li>
+                  <a class="ods-link site-external-link" href="https://note.com/ui_designer303/n/nd638b511c08e" target="_blank" rel="noopener noreferrer"><span>元の記事を見る</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a>
+                  <span class="article-source__meta">小田原（株式会社PYSE） ・ 2026-12-25</span>
+                </li>
+              </ul>
+            </div>
+            <div class="article-block">
+              <p class="article-block__label">検証状況</p>
+              <p class="article-block__text article-verification-row"><span class="article-verification article-verification--unverified">編集部未検証</span><span class="article-verification__note">出典の実践記と公式ドキュメントに基づく整理であり、編集部では同じ呼び出し予算での再計測や、ファイル整備前後の読み取り比較は行っていない。公式ドキュメントの日付は、確認時点の Last-Modified（2026-12-16）を用いた。</span></p>
+            </div>
+
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=workflow">業務設計・自動化</a></p>
+          </article>
+          </div>
+        </section>
+        <nav class="issue-footer-nav" aria-label="号の移動">
+          <a class="ods-button ods-button--secondary" href="../2026-12-27/">前の号（2026-12-27）</a>
+          <a class="ods-button ods-button--secondary" href="../index.html#backnumber">バックナンバー一覧へ戻る</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">AI Practice.</p>
+        <p class="site-footer-thanks">
+          <a class="ods-link" href="../about.html#contact">このサイトについて・訂正／削除窓口</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../index.html">トップ</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../articles.html">記事一覧</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../bookmarks.html">お気に入り</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../feed.xml">RSS</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=AI+Practice.%0A%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%80%81%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%83%88%E9%96%8B%E7%99%BA%E3%80%81%E6%A5%AD%E5%8B%99%E8%A8%AD%E8%A8%88%E3%80%82%E7%94%9F%E6%88%90AI%E3%82%92%E5%AE%9F%E5%8B%99%E3%81%AB%E6%B4%BB%E3%81%8B%E3%81%99%E3%81%9F%E3%82%81%E3%81%AE%E9%80%B1%E5%88%8A%E3%83%AA%E3%82%B5%E3%83%BC%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%80%82&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fai-practice%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xでシェアする</span></a>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
+    </div>
+  </footer>
+  <button class="site-back-to-top" type="button" hidden inert data-back-to-top aria-label="ページ上部へ戻る">
+    <svg class="site-back-to-top__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+  </button>
+  <script src="../site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
